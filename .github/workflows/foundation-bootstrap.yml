@@ -14,15 +14,18 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
           node-version: '22.22.0'
           package-manager-cache: false
       - name: Install locked dependencies
         run: npm ci --no-audit --no-fund
+      - name: Dependency vulnerability gate
+        run: npm audit --audit-level=high
+        timeout-minutes: 2
       - name: Validate
         run: npm run validate
       - name: Test
@@ -47,6 +50,10 @@ jobs:
       - name: Install locked browser dependencies
         working-directory: quality
         run: npm ci --no-audit --no-fund
+      - name: Browser dependency vulnerability gate
+        working-directory: quality
+        run: npm audit --audit-level=high
+        timeout-minutes: 2
       - name: Install Chromium
         working-directory: quality
         run: npx playwright install --with-deps chromium
@@ -54,14 +61,3 @@ jobs:
         run: npm --prefix quality test
       - name: Verify browser dependency files unchanged
         run: git diff --exit-code -- quality/package.json quality/package-lock.json
-      - name: Retain public-safe qualification evidence
-        if: always()
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
-        with:
-          name: browser-foundation-evidence
-          path: |
-            quality/package-lock.json
-            quality/playwright-report/
-            quality/test-results/
-          retention-days: 3
-          if-no-files-found: error
