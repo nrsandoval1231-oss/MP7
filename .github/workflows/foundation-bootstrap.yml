@@ -10,28 +10,6 @@ concurrency:
 permissions:
   contents: read
 jobs:
-  resolve-candidate:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
-        with:
-          node-version: '22.23.4'
-          package-manager-cache: false
-      - name: Resolve patched framework candidate
-        run: |
-          npm view astro@7 version engines --json
-          npm install --package-lock-only --ignore-scripts --save-exact astro@7.4.14
-          npm install --package-lock-only --ignore-scripts --save-dev --save-exact @astrojs/check@0.9.12 typescript@6
-          node -e "console.log('MP7_PACKAGE '+JSON.stringify(require('./package.json'))); const p=JSON.stringify(require('./package-lock.json')); for(let i=0;i<p.length;i+=3000) console.log('MP7_LOCK '+i+' '+p.slice(i,i+3000))"
-          npm ci --no-audit --no-fund
-          npm audit --audit-level=high
-          npm run validate
-          npm test
-          npm run build
   validate:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
