@@ -19,7 +19,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: '22.16.0'
+          node-version: '22.22.0'
           package-manager-cache: false
       - name: Install locked dependencies
         run: npm ci --no-audit --no-fund
@@ -40,25 +40,20 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
-          node-version: '22.16.0'
+          node-version: '22.22.0'
           package-manager-cache: false
       - run: npm ci --no-audit --no-fund
       - run: npm run build
-      - name: Qualify browser tool lockfile (temporary)
+      - name: Install locked browser dependencies
         working-directory: quality
-        run: |
-          if [ ! -f package-lock.json ]; then
-            npm install --package-lock-only --ignore-scripts --no-audit --no-fund
-          fi
-          echo 'QUALITY_LOCK_BEGIN'
-          node -e "console.log(JSON.stringify(require('./package-lock.json')))"
-          echo 'QUALITY_LOCK_END'
-          npm ci --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
       - name: Install Chromium
         working-directory: quality
         run: npx playwright install --with-deps chromium
       - name: Browser checks
         run: npm --prefix quality test
+      - name: Verify browser dependency files unchanged
+        run: git diff --exit-code -- quality/package.json quality/package-lock.json
       - name: Retain public-safe qualification evidence
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
