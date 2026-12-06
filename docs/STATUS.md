@@ -12,3 +12,5 @@ Public-safe scaffold only. Customer material stays outside public Git and public
 Protected preview design and enforcement, explicit release authorization, public artifact/privacy controls before real assets, assistant technical self-review, current-head CI, owner-authorized merge (mandatory independent review waived by owner 2026-12-06). No real customer content, live booking, payments, database, or hosting provisioned. No deployment authorized.
 
 Security gate run 47694811042 identified one critical, three high and one low dependency vulnerabilities. Browser dependency audit passed. Remediation required; do not waive audit or merge failing candidate.
+
+Upgrade candidate CI 47695340679 resolved Astro 7.4.14, TypeScript 6.0.3 and Astro Check 0.9.12 under Node 22.23.4. Candidate audit returned zero known vulnerabilities; validation, unit test and build passed. Exact generated locks committed. Final permanent CI and browser tests on upgraded framework required before merge. Independent review waived; hosting and Factory compatibility remain deferred.
