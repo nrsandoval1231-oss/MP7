@@ -24,8 +24,8 @@ jobs:
       - name: Resolve patched framework candidate
         run: |
           npm view astro@7 version engines --json
-          npm install --package-lock-only --ignore-scripts --save-exact astro@7
-          npm install --package-lock-only --ignore-scripts --save-dev --save-exact @astrojs/check@latest typescript@latest
+          npm install --package-lock-only --ignore-scripts --save-exact astro@7.4.14
+          npm install --package-lock-only --ignore-scripts --save-dev --save-exact @astrojs/check@0.9.12 typescript@6
           node -e "console.log('MP7_PACKAGE '+JSON.stringify(require('./package.json'))); const p=JSON.stringify(require('./package-lock.json')); for(let i=0;i<p.length;i+=3000) console.log('MP7_LOCK '+i+' '+p.slice(i,i+3000))"
           npm ci --no-audit --no-fund
           npm audit --audit-level=high
