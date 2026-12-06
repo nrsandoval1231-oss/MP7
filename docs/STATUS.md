@@ -1,3 +1,12 @@
 # Foundation status
+Public-safe scaffold only. Customer material stays outside public Git and public CI artifacts.
 
-Scope: public-safe scaffold only. Product design and customer brief are maintained separately in a private authorized workspace. Initial dependency versions are candidates, not independently verified. Lockfile generation, clean install, build, browser tests, Factory Core compatibility, CI, protected preview, and independent review remain pending. No customer assets, live integrations, hosting or secrets provisioned. Next: confirm privacy boundary, install and lock dependencies, validate locally, then implement approved demo content.
+## Verified baseline
+- Native standard GitHub-hosted CI passed for f69ebd578e9fc9a1320328a41f40f64a87251e59 (runs 47687725544 and 47687730114).
+- Initial mobile/desktop browser and automated accessibility checks passed (4 tests, run 47690761003).
+- Both lockfiles committed; runtime aligned to Node 22.22.0; locked CI passed for 2c5652713f8bf8c46d2e59e990afb166ebd1ccb0 (run 47692350745).
+- Native CI is product-owned. Factory Core v1.0 is private and Sengi-only; direct adoption is incompatible with this public, free-hosted-runner product. The provisional manifest is not a conformance claim. Defer adoption until a public-safe profile is independently qualified; do not block product development on institutional tooling.
+- Screenshots of placeholder UI are evidence, not approved visual baselines. Automated accessibility does not certify complete accessibility. Upstream tsconfck deprecation remains a maintenance item.
+
+## Remaining gates
+Protected preview design and enforcement, explicit release authorization, public artifact/privacy controls before real assets, independent review, current-head CI, owner-approved merge. No real customer content, live booking, payments, database, or hosting provisioned. No deployment authorized.
