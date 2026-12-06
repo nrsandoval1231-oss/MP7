@@ -1,11 +1,10 @@
 # MP7
 
-A lightweight, mobile-first web project.
+Mobile-first static website foundation. Public-safe source only.
 
-## Development
+## Local development
+Use Node 22.23.4 (`nvm use`), then `npm ci`. Run `npm run dev` for development. Before review run `npm run validate`, `npm test`, `npm run build`, and the locked browser checks in [quality/README.md](quality/README.md).
 
-Target: Astro static output, TypeScript, minimal client JavaScript, Node 22. Use `npm ci` once the dependency lockfile is established; run `npm run validate`, `npm test`, and `npm run build` before review.
+Read [AGENTS.md](AGENTS.md), [architecture](docs/ARCHITECTURE.md), [environment contract](docs/ENVIRONMENTS.md), and [status](docs/STATUS.md). Keep both lockfiles committed. Native GitHub CI is product-owned; Factory Core adoption is deferred pending a compatible public profile.
 
-This public repository must contain only publication-approved material. Private project briefs, customer assets, personal information, credentials and commercial terms belong in an authorized private workspace. No deployment or paid services are authorized by this scaffold.
-
-Read AGENTS.md and docs/ARCHITECTURE.md before implementation.
+No public deployment, private customer assets, credentials, private briefs, or paid integrations are authorized by this scaffold.
