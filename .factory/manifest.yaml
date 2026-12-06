@@ -1,10 +1,11 @@
-# Provisional local declaration; not a claim of Factory Core conformance.
+# Local provisional declaration; not Factory Core v1 conformance.
 version: 1
 product: mp7
-runtime: node-22
+runtime: node-22.22.0
 commands:
   validate: npm run validate
   test: npm test
+  browser: npm --prefix quality test
   build: npm run build
   release: blocked
-factory_adoption: pending-contract-verification
+factory_adoption: deferred-incompatible-public-profile
