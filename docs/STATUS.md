@@ -9,4 +9,6 @@ Public-safe scaffold only. Customer material stays outside public Git and public
 - Screenshots of placeholder UI are evidence, not approved visual baselines. Automated accessibility does not certify complete accessibility. Upstream tsconfck deprecation remains a maintenance item.
 
 ## Remaining gates
-Protected preview design and enforcement, explicit release authorization, public artifact/privacy controls before real assets, independent review, current-head CI, owner-approved merge. No real customer content, live booking, payments, database, or hosting provisioned. No deployment authorized.
+Protected preview design and enforcement, explicit release authorization, public artifact/privacy controls before real assets, assistant technical self-review, current-head CI, owner-authorized merge (mandatory independent review waived by owner 2026-12-06). No real customer content, live booking, payments, database, or hosting provisioned. No deployment authorized.
+
+Security gate run 47694811042 identified one critical, three high and one low dependency vulnerabilities. Browser dependency audit passed. Remediation required; do not waive audit or merge failing candidate.
