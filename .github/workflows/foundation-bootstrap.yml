@@ -3,7 +3,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [main, foundation/ai-native]
+    branches: [main]
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
@@ -31,3 +31,42 @@ jobs:
         run: npm run build
       - name: Verify dependency files unchanged
         run: git diff --exit-code -- package.json package-lock.json
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '22.16.0'
+          package-manager-cache: false
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - name: Qualify browser tool lockfile (temporary)
+        working-directory: quality
+        run: |
+          if [ ! -f package-lock.json ]; then
+            npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          fi
+          echo 'QUALITY_LOCK_BEGIN'
+          node -e "console.log(JSON.stringify(require('./package-lock.json')))"
+          echo 'QUALITY_LOCK_END'
+          npm ci --no-audit --no-fund
+      - name: Install Chromium
+        working-directory: quality
+        run: npx playwright install --with-deps chromium
+      - name: Browser checks
+        run: npm --prefix quality test
+      - name: Retain public-safe qualification evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: browser-foundation-evidence
+          path: |
+            quality/package-lock.json
+            quality/playwright-report/
+            quality/test-results/
+          retention-days: 3
+          if-no-files-found: error
