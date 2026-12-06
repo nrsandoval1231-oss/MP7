@@ -1,0 +1,4 @@
+---
+import Layout from '../layouts/Site.astro';
+---
+<Layout title="Camps"><section class="wrap"><p class="eyebrow">Camp registration · Demo</p><h1>Train. Compete. Grow.</h1><p>Camp details, dates, capacity and registration are not yet confirmed.</p><div class="tile"><h2>Camp registration preview</h2><p>Registration will require an approved event, parent consent, capacity controls and payment integration.</p><button type="button" class="button" id="camp">Preview registration</button><output id="camp-result" aria-live="polite"></output></div></section><script>document.querySelector('#camp')?.addEventListener('click',()=>{const result=document.querySelector('#camp-result');if(result)result.textContent='Simulation complete. No athlete was registered and no payment was collected.';});</script></Layout>
