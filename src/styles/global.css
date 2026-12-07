@@ -102,8 +102,15 @@ p {
   gap: .65rem;
   font-style: italic;
 }
-.wordmark span {
+.wordmark-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.wordmark span:not(.wordmark-name) {
   color: #705923;
+}
+.mobile-book-label {
+  display: none;
 }
 .brand-shield {
   width: 2rem;
@@ -552,7 +559,36 @@ details:not(.mobile-nav) p {
     position: sticky;
     top: 0;
     z-index: 10;
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto 44px;
+    grid-template-areas: "brand book menu";
     gap: .5rem;
+  }
+  .header > .wordmark {
+    grid-area: brand;
+    min-width: 0;
+    max-width: 100%;
+    flex-wrap: wrap;
+    overflow-wrap: anywhere;
+    font-size: clamp(.68rem,3.5vw,.85rem);
+    letter-spacing: .035em;
+    gap: .3rem;
+  }
+  .header > .desktop-book {
+    grid-area: book;
+    justify-self: end;
+    margin: 0;
+    min-width: 0;
+    max-width: 100%;
+    white-space: nowrap;
+    padding: .45rem .55rem;
+    font-size: .68rem;
+  }
+  .mobile-book-label {
+    display: inline;
+  }
+  .desktop-book-label {
+    display: none;
   }
   .header-descriptor {
     display: none;
@@ -562,13 +598,16 @@ details:not(.mobile-nav) p {
   }
   .mobile-nav {
     display: block;
-    order: 3;
-    margin-left: auto;
+    grid-area: menu;
+    justify-self: end;
+    width: 44px;
+    min-width: 44px;
+    margin: 0;
   }
   .mobile-nav summary {
     list-style: none;
-    width: 2.75rem;
-    height: 2.75rem;
+    width: 44px;
+    height: 44px;
     display: flex;
     flex-direction: column;
     justify-content: center;

@@ -46,7 +46,7 @@ const fontVars = [
     <a class="skip" href="#content">Skip to content</a>
     <header class="header">
       <a class="wordmark" href="/">
-        {brand?.name ?? 'TRAINING'}
+        <span class="wordmark-name">{brand?.name ?? 'TRAINING'}</span>
         {!brand?.name && <span>DEMO</span>}
         {brand?.name && hero?.shield && (
           <img class="brand-shield" src={hero.shield} alt={hero.shieldAlt ?? ''} />
@@ -88,7 +88,10 @@ const fontVars = [
           </a>
         ))}
       </nav>
-      <a class="button desktop-book" href="/book/">Book a session</a>
+      <a class="button desktop-book" href="/book/" aria-label="Book a session">
+        <span class="desktop-book-label">Book a session</span>
+        <span class="mobile-book-label" aria-hidden="true">Book</span>
+      </a>
     </header>
     <div class="notice" role="region" aria-label="Development notice">
       DEVELOPMENT ONLY · No live bookings or payments

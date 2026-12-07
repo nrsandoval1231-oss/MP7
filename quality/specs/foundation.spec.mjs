@@ -19,7 +19,7 @@ test('foundation renders without errors or horizontal overflow', async ({ page }
     expect(`${fonts.heading} ${fonts.body}`).toContain(font.family);
   }
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex,nofollow');
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  expect(await page.locator('html').evaluate(element => element.scrollWidth)).toBeLessThanOrEqual(page.viewportSize().width);
   expect(errors).toEqual([]);
   if (!process.env.MP7_PRIVATE_EVIDENCE_DIR) {
     await page.screenshot({ path: testInfo.outputPath('foundation.png'), fullPage: true, animations: 'disabled' });

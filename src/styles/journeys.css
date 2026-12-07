@@ -398,6 +398,14 @@
 }
 
 @media (max-width: 720px) {
+  .journey-approach-points {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .journey-approach-points article:first-child {
+    grid-column: auto;
+  }
+
   .journey-break {
     display: none;
   }
