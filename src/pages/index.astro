@@ -16,7 +16,7 @@ const featureCards = [
   { name: 'Camps', icon: calendarIcon, copy: 'View camp demonstrations.', href: '/camps/' },
   { name: 'Coaching', icon: usersIcon },
   { name: 'Book Training', icon: bookingIcon, copy: 'See the sample session flow.', href: '/book/' },
-  { name: 'Shop', icon: cartIcon },
+  { name: 'Shop', icon: cartIcon, image: hero?.apparelImage },
   { name: 'Tryouts', icon: tryoutsIcon },
 ];
 ---
@@ -43,6 +43,7 @@ const featureCards = [
       const copy = hero?.serviceDescriptions?.[index] ?? card.copy;
       return (
         <Card class="service-card" href={card.href} id={card.href ? undefined : card.name.toLowerCase()}>
+          {card.image && <img class="service-art" src={card.image} alt="" loading="lazy" />}
           <span class="service-icon" aria-hidden="true"><img src={card.icon} alt="" /></span>
           <strong>{card.name}</strong>
           {copy && <p>{copy}</p>}
