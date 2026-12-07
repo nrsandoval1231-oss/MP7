@@ -11,8 +11,15 @@ Public standard GitHub-hosted runners; read-only tokens, immutable action pins, 
 ## Optional local presentation overlay
 The default source and build use neutral demonstration content. An approved local presentation may be supplied with `MP7_PRIVATE_CONTENT_DIR`, an absolute directory outside Git working trees. That directory contains `content.json` and an `assets/` directory. Private builds write to the overlay's `build/` directory, and private mode is rejected in CI.
 
-The optional JSON objects are `brand` (`name`, `tagline`, `footer`, `faithStatement`), `hero` (`eyebrow`, `title`, `line`, `description`, `image`, `alt`, `position`, `shield`, `shieldAlt`, `stripImages`) and `fonts` (`display`, `body`). Asset fields use local `/filename` paths under `assets/`; the four optional strip images correspond to Programs, Camps, Book and About. Supply licensed font files and preserve their notices with the overlay. Keep the overlay, generated private output and review evidence outside public source and public CI.
+The supported JSON objects are:
+
+- `brand` with optional `name`, `tagline`, `footer`, `faithStatement` and `lockup`.
+- `hero` with required `title`, `image` and `alt` for private builds. Optional keys are `eyebrow`, `line`, `description`, `position`, `shield`, `shieldAlt`, `stripImages`, `equipmentImages`, `ladderImage`, `panelTexture`, `apparelImage` and `serviceDescriptions`. The two equipment images are WR then DB. The six service descriptions follow the homepage card order. The legacy strip image list accepts four entries.
+- `fonts` with optional `display` and `body`. Supply licensed files and retain their notices in private storage.
+- `pages` with optional images for `programs`, `camps`, `book`, `about`, `coaching`, `shop` and `tryouts`.
+
+Asset fields use local `/filename` paths under `assets/`. Keep the overlay, private output and review evidence outside public source and public CI.
 
 For private browser checks, set `MP7_PRIVATE_EVIDENCE_DIR` to an absolute directory outside Git working trees. Review the browser-check instructions for loopback preview and evidence controls. These options provide local separation, not hosting access control or a sandbox.
 ## Acceptance
-Local and CI build checks, current-head browser tests, access control probes for preview, independent verification, approved release record. Hosting remains blocked until provider access and configuration are verified.
+Local and CI build checks, current-head browser tests, access control probes for preview, independent verification, approved release record. See the [release checklist](RELEASE.md) for remaining business information, integration checks, and deployment and rollback preparation.

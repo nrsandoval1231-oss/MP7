@@ -6,7 +6,7 @@ Build a premium, mobile-first athletic training website that earns trust and con
 ## Creative contract
 - The latest explicitly owner-approved mockup, brand kit, logo, copy and asset manifest are authoritative. Use the privately supplied references; do not publish them in this public repository or public CI evidence.
 - Match approved composition, typography, spacing, hierarchy, colors, proportions and responsive intent. Do not invent copy, redraw logos, substitute branding or reinterpret approved designs without approval.
-- Current recovery priority is the homepage. Use the supplied static hero reference, approved headline and navigation, including Shop; use neutral placeholders where approved media is unavailable. Do not add autoplay video.
+- The owner approved the visual design, media, assets and brand implementation. Keep creative decisions frozen and limit release work to verified blocking defects. Use neutral placeholders for unconfirmed offerings. Do not add autoplay video.
 - If a required reference is missing or contradictory, identify the exact blocker; continue only with unaffected work. Never fabricate approval.
 - Obtain explicit creative acceptance of the homepage before propagating its design to other pages or adding optional animation. Motion must enhance the approved design and respect reduced-motion preferences.
 
