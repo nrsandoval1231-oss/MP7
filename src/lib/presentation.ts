@@ -2,8 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 type Content = {
-  brand?: { name?: string; tagline?: string; footer?: string; faithStatement?: string };
-  hero?: { eyebrow?: string; title?: string; line?: string; description?: string; image?: string; alt?: string; position?: string; shield?: string; shieldAlt?: string; stripImages?: string[] };
+  brand?: { name?: string; tagline?: string; footer?: string; faithStatement?: string; lockup?: string };
+  hero?: { eyebrow?: string; title?: string; line?: string; description?: string; image?: string; alt?: string; position?: string; shield?: string; shieldAlt?: string; stripImages?: string[]; equipmentImages?: string[]; ladderImage?: string; panelTexture?: string; serviceDescriptions?: string[] };
   fonts?: { display?: string; body?: string };
 };
 
@@ -42,21 +42,39 @@ function loadContent(): Content {
     if (value !== undefined && (!value || typeof value !== 'object' || Array.isArray(value) || Object.keys(value).some(key => !allowed.includes(key)))) throw new Error(`Invalid or unsupported ${label} content.`);
   };
   keys(data, ['brand', 'hero', 'fonts'], 'root');
-  keys(data.brand, ['name', 'tagline', 'footer', 'faithStatement'], 'brand');
-  keys(data.hero, ['eyebrow', 'title', 'line', 'description', 'image', 'alt', 'position', 'shield', 'shieldAlt', 'stripImages'], 'hero');
+  keys(data.brand, ['name', 'tagline', 'footer', 'faithStatement', 'lockup'], 'brand');
+  const heroLists = { stripImages: 4, equipmentImages: 2, serviceDescriptions: 6 } as const;
+  keys(data.hero, ['eyebrow', 'title', 'line', 'description', 'image', 'alt', 'position', 'shield', 'shieldAlt', 'ladderImage', 'panelTexture', ...Object.keys(heroLists)], 'hero');
   keys(data.fonts, ['display', 'body'], 'fonts');
   for (const group of [data.brand, data.hero, data.fonts]) {
-    if (group && Object.entries(group).some(([key, value]) => !(group === data.hero && key === 'stripImages') && typeof value !== 'string')) throw new Error('Private content fields must be strings.');
+    if (group && Object.entries(group).some(([key, value]) => {
+      const stringList = group === data.hero && Object.hasOwn(heroLists, key);
+      return !stringList && typeof value !== 'string';
+    })) throw new Error('Private content fields must be strings.');
   }
-  if (data.hero?.stripImages !== undefined && (!Array.isArray(data.hero.stripImages) || data.hero.stripImages.length !== 4 || data.hero.stripImages.some(value => typeof value !== 'string'))) throw new Error('hero.stripImages must contain four local images.');
-  for (const value of [data.hero?.image, data.hero?.shield, data.fonts?.display, data.fonts?.body, ...(data.hero?.stripImages ?? [])]) {
-    if (value !== undefined && !allowedAsset(value)) throw new Error('Private assets must use a local /filename path.');
+  for (const [key, expected] of Object.entries(heroLists)) {
+    const values = data.hero?.[key as keyof typeof heroLists];
+    if (values !== undefined && (!Array.isArray(values) || values.length !== expected || values.some(value => typeof value !== 'string'))) {
+      throw new Error(`hero.${key} must contain ${expected} strings.`);
+    }
   }
   if (data.hero?.position !== undefined && !safePosition(data.hero.position)) throw new Error('Invalid hero position.');
   if (!data.hero?.title || !data.hero.image || !data.hero.alt) throw new Error('Private content requires a hero title, image, and alternative text.');
   const assetRoot = fs.realpathSync(path.join(root, 'assets'));
-  for (const value of [data.hero.image, data.hero.shield, data.fonts?.display, data.fonts?.body, ...(data.hero.stripImages ?? [])]) {
-    if (!value) continue;
+  const assets = [
+    data.brand?.lockup,
+    data.hero.image,
+    data.hero.shield,
+    data.hero.ladderImage,
+    data.hero.panelTexture,
+    data.fonts?.display,
+    data.fonts?.body,
+    ...(data.hero.stripImages ?? []),
+    ...(data.hero.equipmentImages ?? []),
+  ];
+  for (const value of assets) {
+    if (value === undefined) continue;
+    if (!allowedAsset(value)) throw new Error('Private assets must use a local /filename path.');
     const file = fs.realpathSync(path.join(assetRoot, value.slice(1)));
     if (!file.startsWith(`${assetRoot}${path.sep}`) || !fs.statSync(file).isFile()) throw new Error('Private asset is missing or outside assets/.');
   }

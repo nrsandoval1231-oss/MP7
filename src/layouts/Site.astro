@@ -3,19 +3,31 @@ import '../styles/global.css';
 import { presentation } from '../lib/presentation';
 
 const { title, description = 'Training website development preview' } = Astro.props;
-const nav = [
-  ['Home', '/'],
-  ['Programs', '/programs/'],
-  ['Book', '/book/'],
-  ['Camps', '/camps/'],
-  ['About', '/about/'],
-];
+const isHome = Astro.url.pathname === '/';
+const nav = isHome
+  ? [
+      { label: 'Home', url: '/' },
+      { label: 'Programs', url: '/programs/' },
+      { label: 'Camps', url: '/camps/' },
+      { label: 'Coaching' },
+      { label: 'Shop' },
+      { label: 'Tryouts' },
+      { label: 'About', url: '/about/' },
+    ]
+  : [
+      { label: 'Home', url: '/' },
+      { label: 'Programs', url: '/programs/' },
+      { label: 'Book', url: '/book/' },
+      { label: 'Camps', url: '/camps/' },
+      { label: 'About', url: '/about/' },
+    ];
 const brand = presentation.brand;
 const hero = presentation.hero;
+const lockup = isHome ? brand?.lockup : undefined;
 const fonts = presentation.fonts;
 const fontCss = [
   fonts?.display
-    ? `@font-face{font-family:PrivateDisplay;src:url('${fonts.display}');font-weight:800;font-display:swap}`
+    ? `@font-face{font-family:PrivateDisplay;src:url('${fonts.display}');${isHome ? 'font-style:italic;font-weight:700' : 'font-weight:800'};font-display:swap}`
     : '',
   fonts?.body
     ? `@font-face{font-family:PrivateBody;src:url('${fonts.body}');font-weight:100 900;font-display:swap}`
@@ -46,9 +58,11 @@ const fontVars = [
     <a class="skip" href="#content">Skip to content</a>
     <header class="header">
       <a class="wordmark" href="/">
-        <span class="wordmark-name">{brand?.name ?? 'TRAINING'}</span>
-        {!brand?.name && <span>DEMO</span>}
-        {brand?.name && hero?.shield && (
+        {lockup ? <img class="brand-lockup" src={lockup} alt={brand?.name ?? 'Metro Performance Athlete Development'} /> : <>
+          <span class="wordmark-name">{brand?.name ?? 'TRAINING'}</span>
+          {!brand?.name && <span>DEMO</span>}
+        </>}
+        {!lockup && brand?.name && hero?.shield && (
           <img class="brand-shield" src={hero.shield} alt={hero.shieldAlt ?? ''} />
         )}
       </a>
@@ -60,33 +74,17 @@ const fontVars = [
           <span></span>
         </summary>
         <nav aria-label="Main navigation">
-          {nav.map(([label, url]) => (
-            <a
-              href={url}
-              aria-current={
-                Astro.url.pathname.replace(/\/$/, '') === url.replace(/\/$/, '')
-                  ? 'page'
-                  : undefined
-              }
-            >
-              {label}
-            </a>
+          {nav.map(({ label, url }) => (
+            url ? <a href={url} aria-current={Astro.url.pathname.replace(/\/$/, '') === url.replace(/\/$/, '') ? 'page' : undefined}>{label}</a> : <a href={`/#${label.toLowerCase()}`} aria-label={`${label}, details pending`}>{label}</a>
           ))}
+          {isHome && <a href="/book/">Book</a>}
         </nav>
       </details>
       <nav class="desktop-nav" aria-label="Main navigation">
-        {nav.map(([label, url]) => (
-          <a
-            href={url}
-            aria-current={
-              Astro.url.pathname.replace(/\/$/, '') === url.replace(/\/$/, '')
-                ? 'page'
-                : undefined
-            }
-          >
-            {label}
-          </a>
+        {nav.map(({ label, url }) => (
+          url ? <a href={url} aria-current={Astro.url.pathname.replace(/\/$/, '') === url.replace(/\/$/, '') ? 'page' : undefined}>{label}</a> : <a href={`/#${label.toLowerCase()}`} aria-label={`${label}, details pending`}>{label}</a>
         ))}
+        {isHome && <a class="button desktop-book home-nav-book" href="/book/">Book Training <span aria-hidden="true">→</span></a>}
       </nav>
       <a class="button desktop-book" href="/book/" aria-label="Book a session">
         <span class="desktop-book-label">Book a session</span>
@@ -99,8 +97,9 @@ const fontVars = [
     <main id="content"><slot /></main>
     <footer>
       <div class="wrap footer-content">
-        <p>{brand?.footer ?? 'Training website demonstration. No customer information is collected.'}</p>
-        {brand?.faithStatement && <p>{brand.faithStatement}</p>}
+        {lockup && <img class="footer-lockup" src={lockup} alt="" />}
+        <p class="footer-disclaimer">{brand?.footer ?? 'Training website demonstration. No customer information is collected.'}</p>
+        {brand?.faithStatement && <p class="footer-faith">{brand.faithStatement}</p>}
         <a href="/about/#contact">Contact information</a>
       </div>
     </footer>
