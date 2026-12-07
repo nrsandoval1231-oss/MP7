@@ -1,0 +1,81 @@
+---
+import Layout from '../layouts/Site.astro';
+import JourneyHero from '../components/JourneyHero.astro';
+import { presentation } from '../lib/presentation';
+import '../styles/journeys.css';
+---
+<Layout
+  title="Programs"
+  description="Explore illustrative position development programs for wide receivers and defensive backs."
+>
+  <JourneyHero eyebrow="Programs · Demonstration" title="Position-specific development." image={presentation.pages?.programs} imagePosition="right center">
+    <p class="journey-hero-lede">
+      Explore position-focused training paths and see what a session could include. Program schedules
+      and delivery details are pending confirmation.
+    </p>
+  </JourneyHero>
+
+  <section class="wrap journey-programs" aria-label="Position development programs">
+    <article class="journey-program" id="wr">
+      <div class="journey-program-top">
+        <span class="journey-tag">Position path</span>
+        <span class="journey-glyph" aria-hidden="true">WR</span>
+      </div>
+      <h2>Wide receiver</h2>
+      <p class="muted">
+        Develop the craft of getting open, securing the ball and finishing each rep with control.
+      </p>
+      <ul class="journey-skills">
+        <li>Release mechanics</li>
+        <li>Route detail and separation</li>
+        <li>Hands and ball tracking</li>
+        <li>Body control at the catch point</li>
+      </ul>
+      <a class="button" href="/book/?position=wr">Explore WR booking</a>
+    </article>
+
+    <article class="journey-program" id="db">
+      <div class="journey-program-top">
+        <span class="journey-tag">Position path</span>
+        <span class="journey-glyph" aria-hidden="true">DB</span>
+      </div>
+      <h2>Defensive back</h2>
+      <p class="muted">
+        Build sound movement and coverage habits from the first step through the finish.
+      </p>
+      <ul class="journey-skills">
+        <li>Stance and footwork</li>
+        <li>Leverage and coverage technique</li>
+        <li>Transitions and recovery</li>
+        <li>Ball skills and finish</li>
+      </ul>
+      <a class="button" href="/book/?position=db">Explore DB booking</a>
+    </article>
+  </section>
+
+  <section class="band journey-shared">
+    <div class="wrap journey-shared-inner">
+      <div>
+        <p class="eyebrow">Shared foundations</p>
+        <h2>Movement that supports the position.</h2>
+      </div>
+      <p class="muted">
+        Agility, balance and movement preparation can complement either path. These are illustrative
+        categories, not a confirmed curriculum or performance promise.
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap journey-next">
+    <p class="eyebrow">For parents and athletes</p>
+    <h2>Start with the position that fits.</h2>
+    <p class="muted">
+      Review an illustrative session format before deciding whether the program details work for your
+      family.
+    </p>
+    <div class="actions">
+      <a class="button" href="/book/">See a booking preview</a>
+      <a class="button secondary" href="/about/">How the program is described</a>
+    </div>
+  </section>
+</Layout>

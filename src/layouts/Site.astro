@@ -1,0 +1,97 @@
+---
+import '../styles/global.css';
+import { presentation } from '../lib/presentation';
+
+const { title, description = 'Training website development preview' } = Astro.props;
+const isHome = Astro.url.pathname === '/';
+const currentPath = Astro.url.pathname.replace(/\/$/, '');
+const currentPage = (url: string) => currentPath === url.replace(/\/$/, '') ? 'page' : undefined;
+const nav = [
+  { label: 'Home', url: '/' },
+  { label: 'Programs', url: '/programs/' },
+  { label: 'Camps', url: '/camps/' },
+  { label: 'Coaching', url: '/coaching/' },
+  { label: 'Shop', url: '/shop/' },
+  { label: 'Tryouts', url: '/tryouts/' },
+  { label: 'About', url: '/about/' },
+];
+const brand = presentation.brand;
+const hero = presentation.hero;
+const lockup = brand?.lockup;
+const fonts = presentation.fonts;
+const fontCss = [
+  fonts?.display
+    ? `@font-face{font-family:PrivateDisplay;src:url('${fonts.display}');font-style:italic;font-weight:700;font-display:swap}`
+    : '',
+  fonts?.body
+    ? `@font-face{font-family:PrivateBody;src:url('${fonts.body}');font-weight:100 900;font-display:swap}`
+    : '',
+]
+  .filter(Boolean)
+  .join('');
+const fontVars = [
+  fonts?.display ? "--display:PrivateDisplay,'Arial Narrow',Impact,system-ui,sans-serif" : '',
+  fonts?.body ? '--body:PrivateBody,Arial,system-ui,sans-serif' : '',
+]
+  .filter(Boolean)
+  .join(';');
+---
+<!doctype html>
+<html lang="en" style={fontVars}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>{title} | {brand?.name ?? 'Training website demo'}</title>
+    <meta name="description" content={description} />
+    {fonts?.display && <link rel="preload" href={fonts.display} as="font" type="font/woff2" crossorigin />}
+    {fonts?.body && <link rel="preload" href={fonts.body} as="font" type="font/woff2" crossorigin />}
+    {fontCss && <style set:html={fontCss} />}
+  </head>
+  <body class:list={{ 'home-page': isHome }}>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="header">
+      <a class="wordmark" href="/">
+        {lockup ? <img class="brand-lockup" src={lockup} alt={brand?.name ?? 'Metro Performance Athlete Development'} /> : <>
+          <span class="wordmark-name">{brand?.name ?? 'TRAINING'}</span>
+          {!brand?.name && <span>DEMO</span>}
+        </>}
+        {!lockup && brand?.name && hero?.shield && (
+          <img class="brand-shield" src={hero.shield} alt={hero.shieldAlt ?? ''} />
+        )}
+      </a>
+      <span class="header-descriptor">Football training &amp; athlete development</span>
+      <details class="mobile-nav">
+        <summary aria-label="Open navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </summary>
+        <nav aria-label="Main navigation">
+          {nav.map(({ label, url }) => <a href={url} aria-current={currentPage(url)}>{label}</a>)}
+          <a href="/book/" aria-current={currentPage('/book/')}>Book</a>
+        </nav>
+      </details>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        {nav.map(({ label, url }) => <a href={url} aria-current={currentPage(url)}>{label}</a>)}
+        <a class="button desktop-book home-nav-book" href="/book/" aria-current={currentPage('/book/')}>Book Training <span aria-hidden="true">→</span></a>
+      </nav>
+      <a class="button desktop-book mobile-book-action" href="/book/" aria-label="Book a session">
+        <span class="desktop-book-label">Book a session</span>
+        <span class="mobile-book-label" aria-hidden="true">Book</span>
+      </a>
+    </header>
+    <div class="notice" role="region" aria-label="Development notice">
+      DEVELOPMENT ONLY · No live bookings or payments
+    </div>
+    <main id="content"><slot /></main>
+    <footer>
+      <div class="wrap footer-content">
+        {lockup && <img class="footer-lockup" src={lockup} alt="" />}
+        <p class="footer-disclaimer">{brand?.footer ?? 'Training website demonstration. No customer information is collected.'}</p>
+        {brand?.faithStatement && <p class="footer-faith">{brand.faithStatement}</p>}
+        <a href="/about/#contact">Contact information</a>
+      </div>
+    </footer>
+  </body>
+</html>

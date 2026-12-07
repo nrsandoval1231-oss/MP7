@@ -6,11 +6,12 @@ Build a premium, mobile-first athletic training website that earns trust and con
 ## Creative contract
 - The latest explicitly owner-approved mockup, brand kit, logo, copy and asset manifest are authoritative. Use the privately supplied references; do not publish them in this public repository or public CI evidence.
 - Match approved composition, typography, spacing, hierarchy, colors, proportions and responsive intent. Do not invent copy, redraw logos, substitute branding or reinterpret approved designs without approval.
-- Current recovery priority is the homepage. Use the supplied static hero reference, approved headline and navigation, including Shop; use neutral placeholders where approved media is unavailable. Do not add autoplay video.
+- The owner approved the visual design, media, assets and brand implementation. Keep creative decisions frozen and limit release work to verified blocking defects. Use neutral placeholders for unconfirmed offerings. Do not add autoplay video.
 - If a required reference is missing or contradictory, identify the exact blocker; continue only with unaffected work. Never fabricate approval.
 - Obtain explicit creative acceptance of the homepage before propagating its design to other pages or adding optional animation. Motion must enhance the approved design and respect reduced-motion preferences.
 
 ## Execution
+- Operating roles: Sol 6.2 coordinates and owns creative specifications; Luna is the single active builder; Astra 6.2 independently reviews meaningful deliverables; the owner approves. These are role assignments, not proof of model availability or runtime identity. Use direct supervised execution with the native coding harness; do not add orchestration infrastructure. Record actual runtime/model if known.
 - Read README.md, docs/ARCHITECTURE.md and docs/STATUS.md before work. Owner-approved current directives take precedence over stale plans; flag conflicts.
 - Use one bounded implementation mission at a time. Preserve the existing Astro/TypeScript foundation, working functionality, native CSS-first approach and unrelated changes.
 - Avoid framework migrations, speculative features, new dependencies or additional governance infrastructure unless justified and authorized. Obelisk provides lightweight governance, not a required runtime. Factory Core adoption is deferred; Foxglove is advisory until qualified.

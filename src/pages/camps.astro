@@ -1,0 +1,103 @@
+---
+import Layout from '../layouts/Site.astro';
+import JourneyHero from '../components/JourneyHero.astro';
+import { presentation } from '../lib/presentation';
+import '../styles/journeys.css';
+---
+<Layout
+  title="Camp preview"
+  description="Explore an illustrative camp registration preview. No athlete is registered."
+>
+  <JourneyHero eyebrow="Camp preview · Demonstration" title="High-intensity camps." image={presentation.pages?.camps} imagePosition="center 68%">
+    <p class="journey-hero-lede">
+      Explore an example of a position-focused camp selection. Camp dates, venue, schedule, staffing,
+      capacity and registration are pending confirmation.
+    </p>
+  </JourneyHero>
+
+  <section class="wrap journey-camp-layout">
+    <div class="journey-camp-copy">
+      <p class="journey-tag">Illustrative camp plan</p>
+      <h2>Choose the focus.</h2>
+      <p class="muted">
+        A sample event could organize instruction by position and training format. This preview is
+        not an announcement of an available camp.
+      </p>
+
+      <fieldset class="journey-fieldset">
+        <legend>Position focus</legend>
+        <label class="journey-option">
+          <input type="radio" name="camp-position" value="wr" checked />
+          <span>
+            <strong>Wide receiver</strong>
+            <small>Releases, routes and receiving</small>
+          </span>
+        </label>
+        <label class="journey-option">
+          <input type="radio" name="camp-position" value="db" />
+          <span>
+            <strong>Defensive back</strong>
+            <small>Footwork, coverage and ball skills</small>
+          </span>
+        </label>
+      </fieldset>
+
+      <label for="camp-format">Illustrative format</label>
+      <select id="camp-format">
+        <option value="Position skills">Position skills</option>
+        <option value="Position skills and movement">Position skills and movement</option>
+      </select>
+      <div class="actions">
+        <button type="button" class="button" id="camp">Preview registration</button>
+      </div>
+
+      <output id="camp-result" aria-live="polite" aria-atomic="true"></output>
+    </div>
+
+    <aside class="journey-camp-aside">
+      <span class="journey-aside-mark" aria-hidden="true">FIELD<br />NOTES</span>
+      <p class="eyebrow">A parent’s first questions</p>
+      <ul class="journey-checklist">
+        <li>When and where is the event?</li>
+        <li>Who supervises each activity?</li>
+        <li>What should athletes bring?</li>
+        <li>What are the consent and cancellation terms?</li>
+      </ul>
+      <p class="muted">Each answer needs confirmation before registration can open.</p>
+    </aside>
+  </section>
+
+  <script>
+    document.querySelector('#camp')?.addEventListener('click', () => {
+      const position =
+        document.querySelector<HTMLInputElement>('input[name="camp-position"]:checked')?.value ===
+        'db'
+          ? 'Defensive back'
+          : 'Wide receiver';
+      const format = document.querySelector<HTMLSelectElement>('#camp-format')?.value;
+      const result = document.querySelector<HTMLOutputElement>('#camp-result');
+
+      if (result) {
+        const badge = document.createElement('span');
+        badge.className = 'journey-tag';
+        badge.textContent = 'Preview only';
+
+        const heading = document.createElement('h2');
+        heading.textContent = position;
+
+        const selection = document.createElement('p');
+        selection.textContent = format ?? '';
+
+        const note = document.createElement('p');
+        note.className = 'muted';
+        note.textContent =
+          'No athlete was registered. No personal information or payment was collected.';
+
+        result.replaceChildren(badge, heading, selection, note);
+        result.tabIndex = -1;
+        result.focus({ preventScroll: true });
+        result.scrollIntoView({ block: 'nearest', behavior: 'auto' });
+      }
+    });
+  </script>
+</Layout>

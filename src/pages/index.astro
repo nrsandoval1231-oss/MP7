@@ -1,4 +1,102 @@
 ---
-import '../styles/global.css';
+import Layout from '../layouts/Site.astro';
+import { presentation } from '../lib/presentation';
+import layersIcon from '../assets/home-icons/layers.svg?url';
+import calendarIcon from '../assets/home-icons/calendar.svg?url';
+import usersIcon from '../assets/home-icons/users.svg?url';
+import bookingIcon from '../assets/home-icons/calendar-check.svg?url';
+import cartIcon from '../assets/home-icons/shopping-cart.svg?url';
+import tryoutsIcon from '../assets/home-icons/user-round.svg?url';
+const hero = presentation.hero;
+const fallbackTitle = 'Build your game.';
+const title = (hero?.title ?? fallbackTitle).trim().split(/\s+/);
+const titleLines = title.length === 3 ? title : [title.slice(0, 1).join(' '), title.slice(1).join(' ')].filter(Boolean);
+const featureCards = [
+  { name: 'Programs', icon: layersIcon, copy: 'Explore training program options.', href: '/programs/' },
+  { name: 'Camps', icon: calendarIcon, copy: 'View camp demonstrations.', href: '/camps/' },
+  { name: 'Coaching', icon: usersIcon, href: '/coaching/', pending: true },
+  { name: 'Book Training', icon: bookingIcon, copy: 'See the sample session flow.', href: '/book/' },
+  { name: 'Shop', icon: cartIcon, image: hero?.apparelImage, href: '/shop/', pending: true },
+  { name: 'Tryouts', icon: tryoutsIcon, href: '/tryouts/', pending: true },
+];
 ---
-<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="robots" content="noindex,nofollow"/><title>Website foundation</title></head><body><main><p>DEVELOPMENT ONLY</p><h1>Website foundation.</h1><p>Private preview and booking integrations are not configured.</p></main></body></html>
+<Layout title="Home">
+  <!-- DEVELOPMENT ONLY; noindex,nofollow provided by layout -->
+  <section class="hero home-hero">
+    <div class="hero-photo-layer">
+      {hero?.image ? <img src={hero.image} alt={hero.alt ?? ''} fetchpriority="high" style={`object-position:${hero.position ?? 'center'}`} /> : <div class="stadium-fallback" aria-hidden="true"></div>}
+    </div>
+    <div class="hero-copy home-hero-copy" style={hero?.panelTexture ? `--panel-texture:url('${hero.panelTexture}')` : undefined}>
+      <p class="eyebrow">{hero?.eyebrow ?? 'Football training · Demonstration'}</p>
+      <h1>{titleLines.map((line, index) => <span class:list={{ 'title-accent': index === titleLines.length - 1 }}>{line}</span>)}</h1>
+      <p class="hero-description">{hero?.description ?? 'Position-specific development for receivers and defensive backs.'}</p>
+      <div class="actions">
+        <a class="button" href="/book/">Book Training <span aria-hidden="true">→</span></a>
+        <a class="button secondary" href="/programs/">Explore Programs <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <nav class="home-strip home-services" aria-label="Explore MP7">
+    {featureCards.map((card, index) => {
+      const Card = card.href ? 'a' : 'div';
+      const copy = hero?.serviceDescriptions?.[index] ?? card.copy;
+      return (
+        <Card class="service-card" href={card.href} id={card.href ? undefined : card.name.toLowerCase()}>
+          {card.image && <img class="service-art" src={card.image} alt="" loading="lazy" />}
+          <span class="service-icon" aria-hidden="true"><img src={card.icon} alt="" /></span>
+          <strong>{card.name}</strong>
+          {copy && <p>{copy}</p>}
+          {card.pending
+            ? <span class="service-status">Details pending</span>
+            : <span class="strip-arrow" aria-hidden="true">→</span>}
+        </Card>
+      );
+    })}
+  </nav>
+
+  <section class="home-positions" aria-labelledby="position-heading">
+    <div class="position-intro">
+      <p class="eyebrow">Two sides of the game</p>
+      <h2 id="position-heading">Position <span>Development.</span></h2>
+    </div>
+    <article class="position-card receiver-card">
+      {hero?.equipmentImages?.[0] && <img src={hero.equipmentImages[0]} alt="" loading="lazy" />}
+      <div class="position-copy"><p class="eyebrow">Wide receiver</p><h3>Win the route.</h3><p>Release, routes, separation and catching.</p><a class="text-link" href="/programs/#wr">Explore WR <span aria-hidden="true">→</span></a></div>
+    </article>
+    <article class="position-card defender-card">
+      {hero?.equipmentImages?.[1] && <img src={hero.equipmentImages[1]} alt="" loading="lazy" />}
+      <div class="position-copy"><p class="eyebrow">Defensive back</p><h3>Own the coverage.</h3><p>Footwork, coverage, leverage and ball skills.</p><a class="text-link" href="/programs/#db">Explore DB <span aria-hidden="true">→</span></a></div>
+    </article>
+  </section>
+
+  <section class="home-next" aria-labelledby="keep-moving-title">
+    <div class="home-next-copy">
+      <p class="eyebrow">Keep moving</p>
+      <h2 id="keep-moving-title">Training and <span>camps.</span></h2>
+      <p>Explore the demonstration journeys for sessions and camps. Actual offerings require confirmation.</p>
+      <div class="actions"><a class="button" href="/camps/">Explore Camps <span aria-hidden="true">→</span></a><a class="button secondary" href="/about/">About the Program <span aria-hidden="true">→</span></a></div>
+    </div>
+    <div class="ladder-scene" aria-hidden="true">
+      {hero?.ladderImage && <img src={hero.ladderImage} alt="" loading="lazy" />}
+    </div>
+  </section>
+
+  <section class="home-faq" aria-labelledby="faq-title">
+    <div class="faq-intro"><p class="eyebrow">Good to know</p><h2 id="faq-title">Parent Questions.</h2></div>
+    <div class="question-list">
+      <details><summary>Where are sessions held?</summary><p>Verified training locations will be added before launch.</p></details>
+      <details><summary>How do I book?</summary><p>The booking page demonstrates the intended flow. No reservations are made.</p></details>
+      <details><summary>What does training cost?</summary><p>Pricing and availability have not been configured.</p></details>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const mobileNavigation = document.querySelector<HTMLDetailsElement>('.home-page .mobile-nav');
+  mobileNavigation?.querySelectorAll('a[href^="/#"]').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileNavigation.open = false;
+    });
+  });
+</script>

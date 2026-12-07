@@ -1,0 +1,120 @@
+---
+import Layout from '../layouts/Site.astro';
+import JourneyHero from '../components/JourneyHero.astro';
+import { presentation } from '../lib/presentation';
+import '../styles/journeys.css';
+---
+<Layout
+  title="Session preview"
+  description="Preview an illustrative football training session selection. No reservation is created."
+>
+  <JourneyHero eyebrow="Session preview · Demonstration" title="Book training." image={presentation.pages?.book} imagePosition="right center">
+    <p class="journey-hero-lede">
+      Choose a position and an illustrative format to preview a sample booking summary with your
+      parent or guardian.
+    </p>
+  </JourneyHero>
+  <section class="wrap journey-book-note">
+    <p class="journey-note">
+      No reservation is created. Session availability, locations, times, consent, waiver and payment
+      require confirmation through an approved provider.
+    </p>
+  </section>
+
+  <section class="wrap journey-book-layout" aria-label="Booking preview">
+    <div class="journey-form-card">
+      <fieldset class="journey-fieldset">
+        <legend>Which position?</legend>
+        <label class="journey-option">
+          <input type="radio" name="position" value="wr" checked />
+          <span>
+            <strong>Wide receiver</strong>
+            <small>Routes, releases and receiving skills</small>
+          </span>
+        </label>
+        <label class="journey-option">
+          <input type="radio" name="position" value="db" />
+          <span>
+            <strong>Defensive back</strong>
+            <small>Footwork, leverage and coverage skills</small>
+          </span>
+        </label>
+      </fieldset>
+
+      <div class="journey-fields">
+        <label for="session">Illustrative session format</label>
+        <select id="session">
+          <option value="Individual">Individual training</option>
+          <option value="Group">Small group training</option>
+        </select>
+        <label for="goal">Sample session focus</label>
+        <select id="goal">
+          <option value="Skill development">Skill development</option>
+          <option value="Movement and agility">Movement and agility</option>
+          <option value="Position fundamentals">Position fundamentals</option>
+        </select>
+      </div>
+
+      <div class="actions">
+        <button class="button" id="simulate" type="button">Preview booking summary</button>
+      </div>
+
+      <output id="result" aria-live="polite" aria-atomic="true"></output>
+    </div>
+
+    <aside class="journey-aside">
+      <p class="eyebrow">Before you decide</p>
+      <h2>Details matter.</h2>
+      <p class="muted">
+        A parent or guardian should review confirmed session details, supervision, location, schedule
+        and cancellation terms before any real booking.
+      </p>
+      <a href="/about/#contact">See contact status</a>
+    </aside>
+  </section>
+
+  <script>
+    const query = new URLSearchParams(location.search);
+    const requestedPosition = query.get('position');
+
+    if (requestedPosition === 'db' || requestedPosition === 'wr') {
+      const radio = document.querySelector<HTMLInputElement>(
+        'input[name="position"][value="' + requestedPosition + '"]',
+      );
+      if (radio) radio.checked = true;
+    }
+
+    document.querySelector('#simulate')?.addEventListener('click', () => {
+      const position =
+        document.querySelector<HTMLInputElement>('input[name="position"]:checked')?.value === 'db'
+          ? 'DB'
+          : 'WR';
+      const format = document.querySelector<HTMLSelectElement>('#session')?.value;
+      const goal = document.querySelector<HTMLSelectElement>('#goal')?.value;
+      const output = document.querySelector<HTMLOutputElement>('#result');
+
+      if (output) {
+        const badge = document.createElement('span');
+        badge.className = 'journey-tag';
+        badge.textContent = 'Preview only';
+
+        const heading = document.createElement('h2');
+        heading.textContent = 'Demo selection: ' + position;
+
+        const selection = document.createElement('p');
+        selection.textContent =
+          (format === 'Group' ? 'Small group' : 'Individual') + ' session · ' + goal;
+
+        const note = document.createElement('p');
+        note.className = 'muted';
+        note.textContent =
+          'No reservation created. This preview does not check availability or collect information.';
+
+        output.replaceChildren(badge, heading, selection, note);
+        output.tabIndex = -1;
+        output.focus({ preventScroll: true });
+        output.scrollIntoView({ block: 'center', behavior: 'instant' });
+      }
+    });
+  </script>
+</Layout>

@@ -1,16 +1,19 @@
-# Foundation status
-Public-safe scaffold only. Customer material stays outside public Git and public CI artifacts.
+# MP7 release status
 
-## Verified baseline
-- Native standard GitHub-hosted CI passed for f69ebd578e9fc9a1320328a41f40f64a87251e59 (runs 47687725544 and 47687730114).
-- Initial mobile/desktop browser and automated accessibility checks passed (4 tests, run 47690761003).
-- Both lockfiles committed; runtime aligned to Node 22.22.0; locked CI passed for 2c5652713f8bf8c46d2e59e990afb166ebd1ccb0 (run 47692350745).
-- Native CI is product-owned. Factory Core v1.0 is private and Sengi-only; direct adoption is incompatible with this public, free-hosted-runner product. The provisional manifest is not a conformance claim. Defer adoption until a public-safe profile is independently qualified; do not block product development on institutional tooling.
-- Screenshots of placeholder UI are evidence, not approved visual baselines. Automated accessibility does not certify complete accessibility. Upstream tsconfck deprecation remains a maintenance item.
+## Approved demonstration candidate
 
-## Remaining gates
-Protected preview design and enforcement, explicit release authorization, public artifact/privacy controls before real assets, assistant technical self-review, current-head CI, owner-authorized merge (mandatory independent review waived by owner 2026-12-06). No real customer content, live booking, payments, database, or hosting provisioned. No deployment authorized.
+The owner approved the visual design, media, assets and brand implementation. The eight routes share the approved design. Coaching, Shop and Tryouts show unconfirmed offerings as pending. Book Training and Camps use local simulations with synthetic choices. Approved artwork and review evidence remain outside Git and public CI.
 
-Security gate run 47694811042 identified one critical, three high and one low dependency vulnerabilities. Browser dependency audit passed. Remediation required; do not waive audit or merge failing candidate.
+## Final QA
 
-Upgrade candidate CI 47695340679 resolved Astro 7.4.14, TypeScript 6.0.3 and Astro Check 0.9.12 under Node 22.23.4. Candidate audit returned zero known vulnerabilities; validation, unit test and build passed. Exact generated locks committed. Final permanent CI and browser tests on upgraded framework required before merge. Independent review waived; hosting and Factory compatibility remain deferred.
+Production launch requirements are tracked in [RELEASE.md](RELEASE.md). The QA baseline was `82672115e0c668373491f63375180e2210673c16`. Release preparation changed documentation only.
+
+- The pinned Chromium suite passed 95 checks on the private preview. A separate 320px run passed 36 repeated receiver and defensive-back booking and camp checks.
+- All eight routes loaded at 320, 375, 851, 960 and 1440px. Automated accessibility scans at 375 and 1440px passed on all routes. The browser suite also verified keyboard navigation, focus, reduced motion and the absence of storage or network side effects from the demo actions.
+- Titles, descriptions, English language metadata, a single primary heading, all internal links and fragments, and `noindex,nofollow` were verified across the preview. Production search configuration depends on the approved domain and page copy.
+- Synthetic Chromium performance at 375px used three cold runs per route, 150 ms network latency, 1.6 Mbps download and 4× CPU slowdown against loopback. Route median LCP ranged from 0.72 to 2.12 seconds. The highest route median cumulative layout shift was 0.0018. Median transfer sizes ranged from 381 to 786 KiB. Hosted staging and real-user metrics remain outstanding.
+- Astra independently verified neutral and private builds for all eight routes at 375 and 1440px, including bookings, camp previews, keyboard and reduced-motion behavior, and supplemental accessibility checks on Coaching, Shop and Tryouts. The independent local run used Node 24.22.3. The repository's release checks use Node 22.23.4 on standard GitHub-hosted runners.
+
+## Release gates
+
+The visual approval covers the reviewed design. Live business details, approved providers, production search configuration, verified hosting and domain access, rollback and exact-revision deployment authorization remain open. The [release checklist](RELEASE.md) details each requirement.
