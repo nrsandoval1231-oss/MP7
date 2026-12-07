@@ -1,19 +1,19 @@
 ---
 import Layout from '../layouts/Site.astro';
+import JourneyHero from '../components/JourneyHero.astro';
+import { presentation } from '../lib/presentation';
 import '../styles/journeys.css';
 ---
 <Layout
   title="Programs"
   description="Explore illustrative position development programs for wide receivers and defensive backs."
 >
-  <section class="wrap journey-intro">
-    <p class="eyebrow">Programs · Demonstration</p>
-    <h1>Build the details<br class="journey-break" /> behind every play.</h1>
-    <p class="journey-lede">
+  <JourneyHero eyebrow="Programs · Demonstration" title="Position-specific development." image={presentation.pages?.programs} imagePosition="right center">
+    <p class="journey-hero-lede">
       Explore position-focused training paths and see what a session could include. Program schedules
       and delivery details are pending confirmation.
     </p>
-  </section>
+  </JourneyHero>
 
   <section class="wrap journey-programs" aria-label="Position development programs">
     <article class="journey-program" id="wr">
@@ -34,7 +34,7 @@ import '../styles/journeys.css';
       <a class="button" href="/book/?position=wr">Explore WR booking</a>
     </article>
 
-    <article class="journey-program journey-program-light" id="db">
+    <article class="journey-program" id="db">
       <div class="journey-program-top">
         <span class="journey-tag">Position path</span>
         <span class="journey-glyph" aria-hidden="true">DB</span>

@@ -1,18 +1,20 @@
 ---
 import Layout from '../layouts/Site.astro';
+import JourneyHero from '../components/JourneyHero.astro';
+import { presentation } from '../lib/presentation';
 import '../styles/journeys.css';
 ---
 <Layout
   title="Session preview"
   description="Preview an illustrative football training session selection. No reservation is created."
 >
-  <section class="wrap journey-intro journey-intro-compact">
-    <p class="eyebrow">Session preview · Demonstration</p>
-    <h1>Plan a session.</h1>
-    <p class="journey-lede">
+  <JourneyHero eyebrow="Session preview · Demonstration" title="Book training." image={presentation.pages?.book} imagePosition="right center">
+    <p class="journey-hero-lede">
       Choose a position and an illustrative format to preview a sample booking summary with your
       parent or guardian.
     </p>
+  </JourneyHero>
+  <section class="wrap journey-book-note">
     <p class="journey-note">
       No reservation is created. Session availability, locations, times, consent, waiver and payment
       require confirmation through an approved provider.

@@ -14,10 +14,10 @@ const titleLines = title.length === 3 ? title : [title.slice(0, 1).join(' '), ti
 const featureCards = [
   { name: 'Programs', icon: layersIcon, copy: 'Explore training program options.', href: '/programs/' },
   { name: 'Camps', icon: calendarIcon, copy: 'View camp demonstrations.', href: '/camps/' },
-  { name: 'Coaching', icon: usersIcon },
+  { name: 'Coaching', icon: usersIcon, href: '/coaching/', pending: true },
   { name: 'Book Training', icon: bookingIcon, copy: 'See the sample session flow.', href: '/book/' },
-  { name: 'Shop', icon: cartIcon, image: hero?.apparelImage },
-  { name: 'Tryouts', icon: tryoutsIcon },
+  { name: 'Shop', icon: cartIcon, image: hero?.apparelImage, href: '/shop/', pending: true },
+  { name: 'Tryouts', icon: tryoutsIcon, href: '/tryouts/', pending: true },
 ];
 ---
 <Layout title="Home">
@@ -47,9 +47,9 @@ const featureCards = [
           <span class="service-icon" aria-hidden="true"><img src={card.icon} alt="" /></span>
           <strong>{card.name}</strong>
           {copy && <p>{copy}</p>}
-          {card.href
-            ? <span class="strip-arrow" aria-hidden="true">→</span>
-            : <span class="service-status">Details pending</span>}
+          {card.pending
+            ? <span class="service-status">Details pending</span>
+            : <span class="strip-arrow" aria-hidden="true">→</span>}
         </Card>
       );
     })}

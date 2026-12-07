@@ -4,30 +4,22 @@ import { presentation } from '../lib/presentation';
 
 const { title, description = 'Training website development preview' } = Astro.props;
 const isHome = Astro.url.pathname === '/';
-const nav = isHome
-  ? [
-      { label: 'Home', url: '/' },
-      { label: 'Programs', url: '/programs/' },
-      { label: 'Camps', url: '/camps/' },
-      { label: 'Coaching' },
-      { label: 'Shop' },
-      { label: 'Tryouts' },
-      { label: 'About', url: '/about/' },
-    ]
-  : [
-      { label: 'Home', url: '/' },
-      { label: 'Programs', url: '/programs/' },
-      { label: 'Book', url: '/book/' },
-      { label: 'Camps', url: '/camps/' },
-      { label: 'About', url: '/about/' },
-    ];
+const nav = [
+  { label: 'Home', url: '/' },
+  { label: 'Programs', url: '/programs/' },
+  { label: 'Camps', url: '/camps/' },
+  { label: 'Coaching', url: '/coaching/' },
+  { label: 'Shop', url: '/shop/' },
+  { label: 'Tryouts', url: '/tryouts/' },
+  { label: 'About', url: '/about/' },
+];
 const brand = presentation.brand;
 const hero = presentation.hero;
-const lockup = isHome ? brand?.lockup : undefined;
+const lockup = brand?.lockup;
 const fonts = presentation.fonts;
 const fontCss = [
   fonts?.display
-    ? `@font-face{font-family:PrivateDisplay;src:url('${fonts.display}');${isHome ? 'font-style:italic;font-weight:700' : 'font-weight:800'};font-display:swap}`
+    ? `@font-face{font-family:PrivateDisplay;src:url('${fonts.display}');font-style:italic;font-weight:700;font-display:swap}`
     : '',
   fonts?.body
     ? `@font-face{font-family:PrivateBody;src:url('${fonts.body}');font-weight:100 900;font-display:swap}`
@@ -54,7 +46,7 @@ const fontVars = [
     {fonts?.body && <link rel="preload" href={fonts.body} as="font" type="font/woff2" crossorigin />}
     {fontCss && <style set:html={fontCss} />}
   </head>
-  <body class:list={{ 'home-page': Astro.url.pathname === '/' }}>
+  <body class:list={{ 'home-page': isHome }}>
     <a class="skip" href="#content">Skip to content</a>
     <header class="header">
       <a class="wordmark" href="/">
@@ -74,19 +66,15 @@ const fontVars = [
           <span></span>
         </summary>
         <nav aria-label="Main navigation">
-          {nav.map(({ label, url }) => (
-            url ? <a href={url} aria-current={Astro.url.pathname.replace(/\/$/, '') === url.replace(/\/$/, '') ? 'page' : undefined}>{label}</a> : <a href={`/#${label.toLowerCase()}`} aria-label={`${label}, details pending`}>{label}</a>
-          ))}
-          {isHome && <a href="/book/">Book</a>}
+          {nav.map(({ label, url }) => <a href={url} aria-current={Astro.url.pathname.replace(/\/$/, '') === url.replace(/\/$/, '') ? 'page' : undefined}>{label}</a>)}
+          <a href="/book/">Book</a>
         </nav>
       </details>
       <nav class="desktop-nav" aria-label="Main navigation">
-        {nav.map(({ label, url }) => (
-          url ? <a href={url} aria-current={Astro.url.pathname.replace(/\/$/, '') === url.replace(/\/$/, '') ? 'page' : undefined}>{label}</a> : <a href={`/#${label.toLowerCase()}`} aria-label={`${label}, details pending`}>{label}</a>
-        ))}
-        {isHome && <a class="button desktop-book home-nav-book" href="/book/">Book Training <span aria-hidden="true">→</span></a>}
+        {nav.map(({ label, url }) => <a href={url} aria-current={Astro.url.pathname.replace(/\/$/, '') === url.replace(/\/$/, '') ? 'page' : undefined}>{label}</a>)}
+        <a class="button desktop-book home-nav-book" href="/book/">Book Training <span aria-hidden="true">→</span></a>
       </nav>
-      <a class="button desktop-book" href="/book/" aria-label="Book a session">
+      <a class="button desktop-book mobile-book-action" href="/book/" aria-label="Book a session">
         <span class="desktop-book-label">Book a session</span>
         <span class="mobile-book-label" aria-hidden="true">Book</span>
       </a>

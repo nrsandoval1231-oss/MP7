@@ -1,18 +1,18 @@
 
 :root {
   color-scheme: dark;
-  --bg: #080808;
-  --paper: #ede9df;
-  --panel: #121212;
+  --bg: #0B0B0B;
+  --paper: #EAE7DE;
+  --panel: #111111;
   --line: #383838;
-  --text: #f4f4f1;
-  --muted: #c4c6ca;
+  --text: #F7F7F5;
+  --muted: #C0C3C8;
   --accent: #B59A57;
   --display: 'Arial Narrow',Impact,system-ui,sans-serif;
   --body: Arial,system-ui,sans-serif;
   font-family: var(--body);
   background: var(--bg);
-  color: #f4f4f1;
+  color: #F7F7F5;
   line-height: 1.5;
 }
 * {
@@ -109,14 +109,21 @@ p {
 .home-page .header .desktop-nav .home-nav-book { color:#0B0B0B; background:var(--accent); border:1px solid var(--accent); padding:.45rem .9rem; min-height:2rem; display:inline-flex; align-items:center; white-space:nowrap; }
 .home-page .desktop-nav .home-nav-book span { font-family:var(--body); padding-left:.4rem; }
 .header {
-  min-height: 5.1rem;
+  min-height: 63px;
   display: flex;
   align-items: center;
   gap: 1.5rem;
-  padding: .75rem max(1.25rem,calc((100% - 80rem)/2));
-  background: var(--paper);
-  color: #111;
+  padding: .35rem clamp(1.25rem,4vw,2.5rem);
+  background: #0B0B0B;
+  color: #F7F7F5;
+  position: relative;
+  z-index: 4;
 }
+.header-descriptor { display:none; }
+.header > .mobile-book-action { display:none; }
+.mobile-nav summary span { background:#F7F7F5; }
+.mobile-nav nav { background:#0B0B0B; color:#F7F7F5; }
+.mobile-nav nav a { color:#F7F7F5; border-color:#383838; }
 .header > .button {
   flex-shrink: 0;
   white-space: nowrap;
@@ -135,7 +142,7 @@ p {
   overflow-wrap: anywhere;
 }
 .wordmark span:not(.wordmark-name) {
-  color: #705923;
+  color: var(--accent);
 }
 .mobile-book-label {
   display: none;
@@ -167,7 +174,7 @@ nav a {
   font-weight: 700;
 }
 nav a[aria-current=page] {
-  color: #705923;
+  color: var(--accent);
 }
 .button {
   display: inline-flex;
@@ -572,16 +579,6 @@ details:not(.mobile-nav) p {
   color: var(--muted);
 }
 @media(max-width:850px) {
-  .home-page .header {
-    position: sticky;
-    top: 0;
-    left: auto;
-    right: auto;
-    background: var(--paper);
-  }
-  .home-page .header .desktop-nav a {
-    color: #111;
-  }
   .header {
     min-height: 4.25rem;
     position: sticky;
@@ -612,6 +609,7 @@ details:not(.mobile-nav) p {
     padding: .45rem .55rem;
     font-size: .68rem;
   }
+  .header > .mobile-book-action { display:inline-flex; }
   .mobile-book-label {
     display: inline;
   }

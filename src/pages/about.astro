@@ -1,20 +1,20 @@
 ---
 import Layout from '../layouts/Site.astro';
+import JourneyHero from '../components/JourneyHero.astro';
+import { presentation } from '../lib/presentation';
 import '../styles/journeys.css';
 ---
 <Layout
   title="About"
   description="Learn about the illustrative training approach and what parents should confirm."
 >
-  <section class="wrap journey-intro">
-    <p class="eyebrow">About the program · Demonstration</p>
-    <h1>Good reps start<br class="journey-break" /> with clear details.</h1>
-    <p class="journey-lede">
+  <JourneyHero eyebrow="About the program · Demonstration" title="Our approach." image={presentation.pages?.about} imagePosition="right center">
+    <p class="journey-hero-lede">
       A useful training experience should make the plan easy to understand for both athletes and
       their families. The approach below is a general outline; program specifics remain pending
       confirmation.
     </p>
-  </section>
+  </JourneyHero>
 
   <section class="band journey-approach">
     <div class="wrap journey-approach-inner">

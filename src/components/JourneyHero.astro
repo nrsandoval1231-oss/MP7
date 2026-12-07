@@ -1,0 +1,20 @@
+---
+interface Props {
+  title: string;
+  eyebrow: string;
+  image?: string;
+  imagePosition?: string;
+}
+
+const { title, eyebrow, image, imagePosition = 'center' } = Astro.props;
+---
+<section class="journey-hero">
+  <div class="journey-hero-art" aria-hidden="true">
+    {image && <img src={image} alt="" style={`object-position:${imagePosition}`} fetchpriority="high" />}
+  </div>
+  <div class="journey-hero-copy">
+    <p class="eyebrow">{eyebrow}</p>
+    <h1>{title}</h1>
+    <slot />
+  </div>
+</section>

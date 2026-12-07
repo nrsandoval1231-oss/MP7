@@ -1,19 +1,19 @@
 ---
 import Layout from '../layouts/Site.astro';
+import JourneyHero from '../components/JourneyHero.astro';
+import { presentation } from '../lib/presentation';
 import '../styles/journeys.css';
 ---
 <Layout
   title="Camp preview"
   description="Explore an illustrative camp registration preview. No athlete is registered."
 >
-  <section class="wrap journey-intro">
-    <p class="eyebrow">Camp preview · Demonstration</p>
-    <h1>A day to work<br class="journey-break" /> on your game.</h1>
-    <p class="journey-lede">
+  <JourneyHero eyebrow="Camp preview · Demonstration" title="High-intensity camps." image={presentation.pages?.camps} imagePosition="center 68%">
+    <p class="journey-hero-lede">
       Explore an example of a position-focused camp selection. Camp dates, venue, schedule, staffing,
       capacity and registration are pending confirmation.
     </p>
-  </section>
+  </JourneyHero>
 
   <section class="wrap journey-camp-layout">
     <div class="journey-camp-copy">

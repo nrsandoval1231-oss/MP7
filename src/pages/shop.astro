@@ -1,0 +1,17 @@
+---
+import Layout from '../layouts/Site.astro';
+import JourneyHero from '../components/JourneyHero.astro';
+import { presentation } from '../lib/presentation';
+import '../styles/journeys.css';
+const categories = ['Training Tee', 'Hoodie', 'Snapback', 'Long Sleeve', 'Training Shorts', 'Duffel'];
+---
+<Layout title="Shop">
+  <JourneyHero eyebrow="Shop · Demonstration" title="MP7 apparel." image={presentation.pages?.shop} />
+  <section class="wrap pending-page" aria-labelledby="shop-details">
+    <p class="eyebrow">Shop</p>
+    <h2 id="shop-details" class="pending-note">Details pending.</h2>
+    <div class="pending-grid shop-category-grid" aria-label="Apparel categories">
+      {categories.map(category => <article><h3>{category}</h3></article>)}
+    </div>
+  </section>
+</Layout>

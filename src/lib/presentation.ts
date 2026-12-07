@@ -1,10 +1,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
+const pageNames = ['programs', 'camps', 'book', 'about', 'coaching', 'shop', 'tryouts'] as const;
+
 type Content = {
   brand?: { name?: string; tagline?: string; footer?: string; faithStatement?: string; lockup?: string };
   hero?: { eyebrow?: string; title?: string; line?: string; description?: string; image?: string; alt?: string; position?: string; shield?: string; shieldAlt?: string; stripImages?: string[]; equipmentImages?: string[]; ladderImage?: string; panelTexture?: string; apparelImage?: string; serviceDescriptions?: string[] };
   fonts?: { display?: string; body?: string };
+  pages?: Partial<Record<(typeof pageNames)[number], string>>;
 };
 
 const blank: Content = {};
@@ -41,11 +44,12 @@ function loadContent(): Content {
   const keys = (value: object | undefined, allowed: string[], label: string) => {
     if (value !== undefined && (!value || typeof value !== 'object' || Array.isArray(value) || Object.keys(value).some(key => !allowed.includes(key)))) throw new Error(`Invalid or unsupported ${label} content.`);
   };
-  keys(data, ['brand', 'hero', 'fonts'], 'root');
+  keys(data, ['brand', 'hero', 'fonts', 'pages'], 'root');
   keys(data.brand, ['name', 'tagline', 'footer', 'faithStatement', 'lockup'], 'brand');
   const heroLists = { stripImages: 4, equipmentImages: 2, serviceDescriptions: 6 } as const;
   keys(data.hero, ['eyebrow', 'title', 'line', 'description', 'image', 'alt', 'position', 'shield', 'shieldAlt', 'ladderImage', 'panelTexture', 'apparelImage', ...Object.keys(heroLists)], 'hero');
   keys(data.fonts, ['display', 'body'], 'fonts');
+  keys(data.pages, [...pageNames], 'pages');
   for (const group of [data.brand, data.hero, data.fonts]) {
     if (group && Object.entries(group).some(([key, value]) => {
       const stringList = group === data.hero && Object.hasOwn(heroLists, key);
@@ -72,6 +76,7 @@ function loadContent(): Content {
     data.fonts?.body,
     ...(data.hero.stripImages ?? []),
     ...(data.hero.equipmentImages ?? []),
+    ...Object.values(data.pages ?? {}),
   ];
   for (const value of assets) {
     if (value === undefined) continue;

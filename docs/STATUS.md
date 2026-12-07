@@ -2,7 +2,7 @@
 Public-safe scaffold only. Customer material stays outside public Git and public CI artifacts.
 
 ## Current development candidate
-Five responsive demonstration routes now share an editorial presentation, equal receiver/defensive-back paths, and parent-facing simulated session and camp selections. All controls use synthetic choices; there is no real booking, registration, payment, inquiry or data persistence. Optional approved local presentation inputs stay outside Git and are rejected in CI. The default public build remains neutral.
+The owner accepted the privately reviewed homepage, including the original lockup and the receiver gloves and defensive-back cleats. The draft applies that design to Programs, Book Training, Camps and About, and adds review pages for Coaching, Shop and Tryouts with pending details. Session and camp selections use synthetic choices. Approved artwork and review captures remain outside public Git and CI.
 
 Native validation, audit, unit, build and Chromium checks remain release gates. Browser coverage includes 320, 375, 768, 982 and 1440px, all-route automated accessibility, navigation, keyboard access, both positions/session formats, camp choices, reduced motion, configured fonts and simulation side-effect checks. Independent acceptance and exact-head hosted checks are required for the current candidate. Hosting and live providers remain unprovisioned.
 
