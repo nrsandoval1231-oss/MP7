@@ -8,10 +8,22 @@ test('foundation renders without errors or horizontal overflow', async ({ page }
   expect(response?.status()).toBe(200);
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   await expect(page.locator('main')).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  const fonts = await page.evaluate(() => ({
+    declared: [...document.fonts].map(face => ({ family: face.family, status: face.status })),
+    heading: getComputedStyle(document.querySelector('h1')).fontFamily,
+    body: getComputedStyle(document.body).fontFamily
+  }));
+  for (const font of fonts.declared) {
+    expect(font.status).toBe('loaded');
+    expect(`${fonts.heading} ${fonts.body}`).toContain(font.family);
+  }
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex,nofollow');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   expect(errors).toEqual([]);
-  await page.screenshot({ path: testInfo.outputPath('foundation.png'), fullPage: true, animations: 'disabled' });
+  if (!process.env.MP7_PRIVATE_EVIDENCE_DIR) {
+    await page.screenshot({ path: testInfo.outputPath('foundation.png'), fullPage: true, animations: 'disabled' });
+  }
 });
 
 test('automated accessibility scan', async ({ page }) => {

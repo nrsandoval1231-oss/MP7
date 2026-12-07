@@ -1,14 +1,105 @@
 ---
 import '../styles/global.css';
+import { presentation } from '../lib/presentation';
+
 const { title, description = 'Training website development preview' } = Astro.props;
-const nav = [['Home','/'],['Programs','/programs/'],['Book','/book/'],['Camps','/camps/'],['About','/about/']];
+const nav = [
+  ['Home', '/'],
+  ['Programs', '/programs/'],
+  ['Book', '/book/'],
+  ['Camps', '/camps/'],
+  ['About', '/about/'],
+];
+const brand = presentation.brand;
+const hero = presentation.hero;
+const fonts = presentation.fonts;
+const fontCss = [
+  fonts?.display
+    ? `@font-face{font-family:PrivateDisplay;src:url('${fonts.display}');font-weight:800;font-display:swap}`
+    : '',
+  fonts?.body
+    ? `@font-face{font-family:PrivateBody;src:url('${fonts.body}');font-weight:100 900;font-display:swap}`
+    : '',
+]
+  .filter(Boolean)
+  .join('');
+const fontVars = [
+  fonts?.display ? "--display:PrivateDisplay,'Arial Narrow',Impact,system-ui,sans-serif" : '',
+  fonts?.body ? '--body:PrivateBody,Arial,system-ui,sans-serif' : '',
+]
+  .filter(Boolean)
+  .join(';');
 ---
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="robots" content="noindex,nofollow"/><title>{title} | Training website demo</title><meta name="description" content={description}/></head><body>
-<a class="skip" href="#content">Skip to content</a>
-<header class="header"><a class="wordmark" href="/">TRAINING <span>DEMO</span></a><nav aria-label="Main navigation">{nav.map(([label,url]) => <a href={url} aria-current={Astro.url.pathname.replace(/\/$/,'')===url.replace(/\/$/,'')?'page':undefined}>{label}</a>)}</nav><a class="button desktop-book" href="/book/">Book a session</a></header>
-<div class="notice">DEVELOPMENT ONLY · No live bookings or payments</div>
-<main id="content"><slot/></main>
-<footer><div class="wrap footer-content"><p>Training website demonstration. No customer information is collected.</p><a href="/about/#contact">Contact information</a></div></footer>
-<div class="mobile-book"><a class="button" href="/book/">Book a session</a></div>
-</body></html>
+<html lang="en" style={fontVars}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>{title} | {brand?.name ?? 'Training website demo'}</title>
+    <meta name="description" content={description} />
+    {fonts?.display && <link rel="preload" href={fonts.display} as="font" type="font/woff2" crossorigin />}
+    {fonts?.body && <link rel="preload" href={fonts.body} as="font" type="font/woff2" crossorigin />}
+    {fontCss && <style set:html={fontCss} />}
+  </head>
+  <body class:list={{ 'home-page': Astro.url.pathname === '/' }}>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="header">
+      <a class="wordmark" href="/">
+        {brand?.name ?? 'TRAINING'}
+        {!brand?.name && <span>DEMO</span>}
+        {brand?.name && hero?.shield && (
+          <img class="brand-shield" src={hero.shield} alt={hero.shieldAlt ?? ''} />
+        )}
+      </a>
+      <span class="header-descriptor">Football training &amp; athlete development</span>
+      <details class="mobile-nav">
+        <summary aria-label="Open navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </summary>
+        <nav aria-label="Main navigation">
+          {nav.map(([label, url]) => (
+            <a
+              href={url}
+              aria-current={
+                Astro.url.pathname.replace(/\/$/, '') === url.replace(/\/$/, '')
+                  ? 'page'
+                  : undefined
+              }
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+      </details>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        {nav.map(([label, url]) => (
+          <a
+            href={url}
+            aria-current={
+              Astro.url.pathname.replace(/\/$/, '') === url.replace(/\/$/, '')
+                ? 'page'
+                : undefined
+            }
+          >
+            {label}
+          </a>
+        ))}
+      </nav>
+      <a class="button desktop-book" href="/book/">Book a session</a>
+    </header>
+    <div class="notice" role="region" aria-label="Development notice">
+      DEVELOPMENT ONLY · No live bookings or payments
+    </div>
+    <main id="content"><slot /></main>
+    <footer>
+      <div class="wrap footer-content">
+        <p>{brand?.footer ?? 'Training website demonstration. No customer information is collected.'}</p>
+        {brand?.faithStatement && <p>{brand.faithStatement}</p>}
+        <a href="/about/#contact">Contact information</a>
+      </div>
+    </footer>
+  </body>
+</html>

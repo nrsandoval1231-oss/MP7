@@ -1,4 +1,137 @@
 ---
 import Layout from '../layouts/Site.astro';
+import { presentation } from '../lib/presentation';
+const hero = presentation.hero;
+const brand = presentation.brand;
+const titleWords = (hero?.title ?? 'Build your game.').trim().split(/\s+/);
+const titleLines = [titleWords.slice(0, 1).join(' '), titleWords.slice(1).join(' ')].filter(Boolean);
 ---
-<Layout title="Home"><!-- DEVELOPMENT ONLY; noindex,nofollow provided by layout --><section class="hero"><div class="wrap"><div><p class="eyebrow">Football training · Demonstration</p><h1>Build your game.</h1><p>Position-specific development for receivers and defensive backs.</p><div class="actions"><a class="button" href="/book/">Book a session</a><a class="button secondary" href="/programs/">Explore programs</a></div></div><div class="visual" aria-hidden="true"><span>WR</span><span>DB</span></div></div></section><section class="wrap"><p class="eyebrow">Programs</p><h2>Develop your position.</h2><div class="grid"><article class="tile"><h3>WR development</h3><p>Release, routes, separation and catching.</p><a class="button secondary" href="/programs/#wr">Explore WR</a></article><article class="tile"><h3>DB development</h3><p>Footwork, coverage, leverage and ball skills.</p><a class="button secondary" href="/programs/#db">Explore DB</a></article></div></section><section class="band"><div class="wrap"><h2>Training and camps</h2><p>Explore the demonstration journeys for sessions and camps. Actual offerings require confirmation.</p><div class="actions"><a class="button" href="/camps/">Explore camps</a><a class="button secondary" href="/about/">About the program</a></div></div></section><section class="wrap"><h2>Parent questions</h2><details><summary>Where are sessions held?</summary><p>Verified training locations will be added before launch.</p></details><details><summary>How do I book?</summary><p>The booking page demonstrates the intended flow. No reservations are made.</p></details><details><summary>What does training cost?</summary><p>Pricing and availability have not been configured.</p></details></section></Layout>
+<Layout title="Home"><!-- DEVELOPMENT ONLY; noindex,nofollow provided by layout -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">{hero?.eyebrow ?? 'Football training · Demonstration'}</p>
+        <h1>{titleLines.map(line => <span>{line}</span>)}</h1>
+        {brand?.tagline && <p class="hero-tagline">{brand.tagline}</p>}
+        {hero?.line && <p class="hero-line">{hero.line}</p>}
+        <p class="hero-description">
+          {hero?.description ?? 'Position-specific development for receivers and defensive backs.'}
+        </p>
+        <div class="actions">
+          <a class="button" href="/book/">Book a session</a>
+          <a class="button secondary" href="/programs/">Explore programs</a>
+        </div>
+      </div>
+      <div
+        class="hero-art"
+        aria-label={
+          hero?.image
+            ? hero.alt ?? 'Two athletes representing receiver and defensive back training'
+            : undefined
+        }
+      >
+        {hero?.image ? (
+          <img
+            class="hero-photo"
+            src={hero.image}
+            alt={hero.alt ?? ''}
+            loading="eager"
+            fetchpriority="high"
+            style={`object-position:${hero.position ?? 'center'}`}
+          />
+        ) : (
+          <div class="position-field" aria-label="Receiver and defensive back development">
+            <div class="field-half receiver">
+              <span class="field-label">WR</span>
+              <span class="field-caption">RECEIVER</span>
+            </div>
+            <div class="field-half defender">
+              <span class="field-label">DB</span>
+              <span class="field-caption">DEFENSIVE BACK</span>
+            </div>
+            <div class="field-axis" aria-hidden="true"></div>
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+  <nav class="home-strip" aria-label="Explore training">
+    <a class="strip-card" href="/programs/">
+      {hero?.stripImages?.[0] && <img src={hero.stripImages[0]} alt="" />}
+      <strong>Programs</strong>
+      <p>Structured paths for every stage.</p>
+      <span class="strip-arrow" aria-hidden="true">↗</span>
+    </a>
+    <a class="strip-card" href="/camps/">
+      {hero?.stripImages?.[1] && <img src={hero.stripImages[1]} alt="" />}
+      <strong>Camps</strong>
+      <p>Focused work in a competitive setting.</p>
+      <span class="strip-arrow" aria-hidden="true">↗</span>
+    </a>
+    <a class="strip-card" href="/book/">
+      {hero?.stripImages?.[2] && <img src={hero.stripImages[2]} alt="" />}
+      <strong>Book training</strong>
+      <p>Find a session that fits your goals.</p>
+      <span class="strip-arrow" aria-hidden="true">↗</span>
+    </a>
+    <a class="strip-card" href="/about/">
+      {hero?.stripImages?.[3] && <img src={hero.stripImages[3]} alt="" />}
+      <strong>About</strong>
+      <p>Learn about the training approach.</p>
+      <span class="strip-arrow" aria-hidden="true">↗</span>
+    </a>
+  </nav>
+  <section class="wrap home-programs">
+    <div class="section-heading">
+      <p class="eyebrow">Two sides of the play</p>
+      <h2>Develop your position.</h2>
+    </div>
+    <div class="grid">
+      <article class="tile">
+        <p class="tile-kicker">Receiver</p>
+        <h3>Win the route.</h3>
+        <p>Release, routes, separation and catching.</p>
+        <a class="text-link" href="/programs/#wr">Explore WR <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="tile">
+        <p class="tile-kicker">Defensive back</p>
+        <h3>Own the coverage.</h3>
+        <p>Footwork, coverage, leverage and ball skills.</p>
+        <a class="text-link" href="/programs/#db">Explore DB <span aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+  </section>
+  <section class="band home-next">
+    <div class="wrap home-next-inner">
+      <div>
+        <p class="eyebrow">Keep moving</p>
+        <h2>Training and camps.</h2>
+        <p>
+          Explore the demonstration journeys for sessions and camps. Actual offerings require confirmation.
+        </p>
+      </div>
+      <div class="actions">
+        <a class="button" href="/camps/">Explore camps</a>
+        <a class="button secondary" href="/about/">About the program</a>
+      </div>
+    </div>
+  </section>
+  <section class="wrap home-questions">
+    <p class="eyebrow">Good to know</p>
+    <h2>Parent questions</h2>
+    <div class="question-list">
+      <details>
+        <summary>Where are sessions held?</summary>
+        <p>Verified training locations will be added before launch.</p>
+      </details>
+      <details>
+        <summary>How do I book?</summary>
+        <p>The booking page demonstrates the intended flow. No reservations are made.</p>
+      </details>
+      <details>
+        <summary>What does training cost?</summary>
+        <p>Pricing and availability have not been configured.</p>
+      </details>
+    </div>
+  </section>
+</Layout>

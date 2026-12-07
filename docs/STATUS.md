@@ -1,6 +1,13 @@
 # Foundation status
 Public-safe scaffold only. Customer material stays outside public Git and public CI artifacts.
 
+## Current development candidate
+Five responsive demonstration routes now share an editorial presentation, equal receiver/defensive-back paths, and parent-facing simulated session and camp selections. All controls use synthetic choices; there is no real booking, registration, payment, inquiry or data persistence. Optional approved local presentation inputs stay outside Git and are rejected in CI. The default public build remains neutral.
+
+Native validation, audit, unit, build and Chromium checks remain release gates. Browser coverage includes 320, 375, 768, 982 and 1440px, all-route automated accessibility, navigation, keyboard access, both positions/session formats, camp choices, reduced motion, configured fonts and simulation side-effect checks. Independent acceptance and exact-head hosted checks are required for the current candidate. Hosting and live providers remain unprovisioned.
+
+The entries below are historical checkpoints; their earlier pending-check and vulnerability statements are not current candidate verdicts.
+
 ## Verified baseline
 - Native standard GitHub-hosted CI passed for f69ebd578e9fc9a1320328a41f40f64a87251e59 (runs 47687725544 and 47687730114).
 - Initial mobile/desktop browser and automated accessibility checks passed (4 tests, run 47690761003).

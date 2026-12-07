@@ -1,0 +1,445 @@
+.journey-intro {
+  padding-top: clamp(3rem, 8vw, 7rem);
+  padding-bottom: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.journey-intro h1 {
+  max-width: 15ch;
+}
+
+.journey-intro-compact h1 {
+  max-width: 12ch;
+}
+
+.journey-lede {
+  max-width: 47rem;
+  color: var(--muted);
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  line-height: 1.55;
+  margin-top: 1.5rem;
+}
+
+.journey-note {
+  max-width: 54rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+  border-left: 2px solid var(--accent);
+  padding: 0.6rem 0 0.6rem 1rem;
+  margin-top: 1.5rem;
+}
+
+.journey-programs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  padding-top: 0;
+  padding-bottom: clamp(3rem, 7vw, 6rem);
+}
+
+.journey-program {
+  min-height: 31rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(1.35rem, 4vw, 3rem);
+  background: linear-gradient(150deg, #202020, #111);
+  border: 1px solid var(--line);
+}
+
+.journey-program-light {
+  background: linear-gradient(150deg, #e8e6e0, #c8c6c1);
+  color: #101010;
+  border-color: #f1f0eb;
+}
+
+.journey-program-light .muted {
+  color: #363636;
+}
+
+.journey-program-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 1.3rem;
+}
+
+.journey-tag {
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.journey-program-light .journey-tag {
+  color: #59491f;
+}
+
+.journey-glyph {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: -0.08em;
+  color: var(--accent);
+}
+
+.journey-program-light .journey-glyph {
+  color: #59491f;
+}
+
+.journey-program h2 {
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  text-transform: none;
+  letter-spacing: -0.03em;
+}
+
+.journey-skills {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 2rem;
+  width: 100%;
+  border-top: 1px solid var(--line);
+}
+
+.journey-skills li {
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.95rem;
+}
+
+.journey-program-light .journey-skills {
+  border-color: #989792;
+}
+
+.journey-program-light .journey-skills li {
+  border-color: #989792;
+}
+
+.journey-program .button {
+  margin-top: auto;
+}
+
+.journey-program-light .button {
+  background: #111;
+  color: #fff;
+  border-color: #111;
+}
+
+.journey-shared-inner,
+.journey-contact-inner {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(2rem, 8vw, 8rem);
+  align-items: center;
+}
+
+.journey-shared-inner h2,
+.journey-contact-inner h2 {
+  max-width: 16ch;
+  text-transform: none;
+  letter-spacing: -0.035em;
+}
+
+.journey-next {
+  padding-top: clamp(3rem, 8vw, 6rem);
+  padding-bottom: clamp(4rem, 9vw, 7rem);
+}
+
+.journey-next h2 {
+  max-width: 18ch;
+  text-transform: none;
+  letter-spacing: -0.03em;
+}
+
+.journey-book-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(15rem, 0.75fr);
+  gap: 1rem;
+  align-items: stretch;
+  padding-top: 0;
+}
+
+.journey-form-card,
+.journey-aside,
+.journey-camp-copy,
+.journey-camp-aside {
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+
+.journey-fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0 0 1.5rem;
+}
+
+.journey-fieldset legend {
+  font-size: 1.35rem;
+  font-weight: 800;
+  margin-bottom: 0.75rem;
+}
+
+.journey-option {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  margin: 0.5rem 0;
+  cursor: pointer;
+  min-height: 4rem;
+}
+
+.journey-option:has(input:checked) {
+  border-color: var(--accent);
+  background: #202020;
+}
+
+.journey-option input {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex: none;
+  accent-color: var(--accent);
+}
+
+.journey-option span {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.journey-option small {
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+.journey-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem 1rem;
+}
+
+.journey-fields label,
+.journey-camp-copy > label {
+  font-weight: 700;
+  margin: 0.5rem 0;
+}
+
+.journey-fields select,
+.journey-camp-copy select {
+  max-width: none;
+}
+
+.journey-aside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  background: linear-gradient(155deg, #242424, #111);
+}
+
+.journey-aside h2 {
+  font-size: 2rem;
+  text-transform: none;
+}
+
+.journey-aside a {
+  margin-top: 1rem;
+  color: var(--accent);
+  text-underline-offset: 0.25rem;
+}
+
+.journey-form-card output {
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  margin-top: 1.5rem;
+}
+
+.journey-form-card output:empty {
+  display: none;
+}
+
+.journey-form-card output:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.journey-form-card output h2 {
+  margin-top: 1rem;
+  text-transform: none;
+}
+
+.journey-camp-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(17rem, 0.8fr);
+  gap: 1rem;
+  padding-top: 0;
+}
+
+.journey-camp-copy h2 {
+  margin: 0.6rem 0 1rem;
+  text-transform: none;
+}
+
+.journey-camp-copy .journey-fieldset {
+  margin-top: 2rem;
+}
+
+.journey-camp-aside {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(155deg, #e8e6e0, #bdbbb5);
+  color: #111;
+}
+
+.journey-camp-aside .eyebrow,
+.journey-camp-aside .muted {
+  color: #41403d;
+}
+
+.journey-aside-mark {
+  display: grid;
+  place-content: center;
+  width: 7rem;
+  height: 7rem;
+  margin: 0 0 2rem auto;
+  border: 1px solid #77756f;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 0.15em;
+  line-height: 1.55;
+  transform: rotate(8deg);
+}
+
+.journey-checklist {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 1.5rem;
+}
+
+.journey-checklist li {
+  position: relative;
+  padding: 0.6rem 0 0.6rem 1.4rem;
+  border-bottom: 1px solid #77756f;
+}
+
+.journey-checklist li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.journey-parent {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 8vw, 7rem);
+  align-items: center;
+}
+
+.journey-parent h2 {
+  max-width: 12ch;
+  text-transform: none;
+}
+
+.journey-checklist-large {
+  font-size: 1.05rem;
+}
+
+.journey-checklist-large li {
+  border-color: var(--line);
+  padding: 0.8rem 0 0.8rem 1.5rem;
+}
+
+.journey-approach-inner {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: clamp(2rem, 8vw, 7rem);
+}
+
+.journey-approach-inner h2 {
+  font-size: clamp(2.3rem, 5vw, 4rem);
+  text-transform: none;
+  letter-spacing: -0.04em;
+}
+
+.journey-approach-points {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+
+.journey-approach-points article {
+  background: var(--panel);
+  padding: 1.5rem;
+}
+
+.journey-approach-points article:first-child {
+  grid-column: span 2;
+}
+
+.journey-approach-points h3 {
+  text-transform: none;
+}
+
+.journey-contact-inner h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.journey-contact-inner > p {
+  max-width: 38rem;
+}
+
+@media (max-width: 720px) {
+  .journey-break {
+    display: none;
+  }
+
+  .journey-programs,
+  .journey-book-layout,
+  .journey-camp-layout,
+  .journey-parent,
+  .journey-approach-inner,
+  .journey-shared-inner,
+  .journey-contact-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .journey-program {
+    min-height: 0;
+  }
+
+  .journey-program .button {
+    margin-top: 1rem;
+  }
+
+  .journey-fields {
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
+  }
+
+  .journey-camp-aside {
+    min-height: 0;
+  }
+
+  .journey-aside-mark {
+    width: 5.5rem;
+    height: 5.5rem;
+    margin-bottom: 1.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .journey-option {
+    transition:
+      border-color 0.15s ease,
+      background-color 0.15s ease;
+  }
+}

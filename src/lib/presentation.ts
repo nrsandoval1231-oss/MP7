@@ -1,0 +1,66 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
+type Content = {
+  brand?: { name?: string; tagline?: string; footer?: string; faithStatement?: string };
+  hero?: { eyebrow?: string; title?: string; line?: string; description?: string; image?: string; alt?: string; position?: string; shield?: string; shieldAlt?: string; stripImages?: string[] };
+  fonts?: { display?: string; body?: string };
+};
+
+const blank: Content = {};
+const processEnv = (globalThis as typeof globalThis & { process: { env: Record<string, string | undefined>; cwd(): string } }).process;
+const externalDir = processEnv.env.MP7_PRIVATE_CONTENT_DIR;
+if (processEnv.env.CI && externalDir) throw new Error('Private content builds are disabled in CI.');
+
+function allowedAsset(value: unknown): value is string {
+  return typeof value === 'string' && /^\/[A-Za-z0-9][A-Za-z0-9._-]*$/.test(value) && !value.includes('..');
+}
+
+function safePosition(value: unknown): value is string {
+  return typeof value === 'string' && /^(?:center|top|bottom|left|right|\d{1,3}%)(?:\s+(?:center|top|bottom|left|right|\d{1,3}%))?$/.test(value);
+}
+
+function loadContent(): Content {
+  if (!externalDir) return blank;
+  if (!path.isAbsolute(externalDir)) throw new Error('MP7_PRIVATE_CONTENT_DIR must be an absolute path.');
+  const root = fs.realpathSync(path.resolve(externalDir));
+  const repo = fs.realpathSync(path.resolve(processEnv.cwd()));
+  if (root === repo || root.startsWith(`${repo}${path.sep}`)) throw new Error('Private content must live outside the Git worktree.');
+  let ancestor = root;
+  while (true) {
+    if (fs.existsSync(path.join(ancestor, '.git'))) throw new Error('Private content must live outside all Git worktrees.');
+    const parent = path.dirname(ancestor);
+    if (parent === ancestor) break;
+    ancestor = parent;
+  }
+  const configPath = path.join(root, 'content.json');
+  if (!fs.statSync(configPath).isFile()) throw new Error('Private content configuration must be a file.');
+  const parsed: unknown = JSON.parse(fs.readFileSync(configPath, 'utf8'));
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('Private content must be a JSON object.');
+  const data = parsed as Content;
+  const keys = (value: object | undefined, allowed: string[], label: string) => {
+    if (value !== undefined && (!value || typeof value !== 'object' || Array.isArray(value) || Object.keys(value).some(key => !allowed.includes(key)))) throw new Error(`Invalid or unsupported ${label} content.`);
+  };
+  keys(data, ['brand', 'hero', 'fonts'], 'root');
+  keys(data.brand, ['name', 'tagline', 'footer', 'faithStatement'], 'brand');
+  keys(data.hero, ['eyebrow', 'title', 'line', 'description', 'image', 'alt', 'position', 'shield', 'shieldAlt', 'stripImages'], 'hero');
+  keys(data.fonts, ['display', 'body'], 'fonts');
+  for (const group of [data.brand, data.hero, data.fonts]) {
+    if (group && Object.entries(group).some(([key, value]) => !(group === data.hero && key === 'stripImages') && typeof value !== 'string')) throw new Error('Private content fields must be strings.');
+  }
+  if (data.hero?.stripImages !== undefined && (!Array.isArray(data.hero.stripImages) || data.hero.stripImages.length !== 4 || data.hero.stripImages.some(value => typeof value !== 'string'))) throw new Error('hero.stripImages must contain four local images.');
+  for (const value of [data.hero?.image, data.hero?.shield, data.fonts?.display, data.fonts?.body, ...(data.hero?.stripImages ?? [])]) {
+    if (value !== undefined && !allowedAsset(value)) throw new Error('Private assets must use a local /filename path.');
+  }
+  if (data.hero?.position !== undefined && !safePosition(data.hero.position)) throw new Error('Invalid hero position.');
+  if (!data.hero?.title || !data.hero.image || !data.hero.alt) throw new Error('Private content requires a hero title, image, and alternative text.');
+  const assetRoot = fs.realpathSync(path.join(root, 'assets'));
+  for (const value of [data.hero.image, data.hero.shield, data.fonts?.display, data.fonts?.body, ...(data.hero.stripImages ?? [])]) {
+    if (!value) continue;
+    const file = fs.realpathSync(path.join(assetRoot, value.slice(1)));
+    if (!file.startsWith(`${assetRoot}${path.sep}`) || !fs.statSync(file).isFile()) throw new Error('Private asset is missing or outside assets/.');
+  }
+  return data;
+}
+
+export const presentation = loadContent();

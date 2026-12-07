@@ -1,4 +1,79 @@
 ---
 import Layout from '../layouts/Site.astro';
+import '../styles/journeys.css';
 ---
-<Layout title="About"><section class="wrap"><p class="eyebrow">About · Demonstration</p><h1>More than football.</h1><p>Coach biography, qualifications and photography will be provided through the approved content process.</p><section id="contact" class="tile"><h2>Locations and contact</h2><p>Training addresses, arrival instructions and contact channels are pending confirmation. This demonstration does not accept inquiries.</p><a class="button secondary" href="/book/">Preview booking</a></section></section></Layout>
+<Layout
+  title="About"
+  description="Learn about the illustrative training approach and what parents should confirm."
+>
+  <section class="wrap journey-intro">
+    <p class="eyebrow">About the program · Demonstration</p>
+    <h1>Good reps start<br class="journey-break" /> with clear details.</h1>
+    <p class="journey-lede">
+      A useful training experience should make the plan easy to understand for both athletes and
+      their families. The approach below is a general outline; program specifics remain pending
+      confirmation.
+    </p>
+  </section>
+
+  <section class="band journey-approach">
+    <div class="wrap journey-approach-inner">
+      <div>
+        <p class="eyebrow">Training approach</p>
+        <h2>Learn it.<br />Rep it.<br />Review it.</h2>
+      </div>
+      <div class="journey-approach-points">
+        <article>
+          <h3>Clear instruction</h3>
+          <p class="muted">Introduce a position skill with a focused cue and a clear example.</p>
+        </article>
+        <article>
+          <h3>Purposeful practice</h3>
+          <p class="muted">Use repeatable drills so athletes have a chance to apply the skill.</p>
+        </article>
+        <article>
+          <h3>Thoughtful review</h3>
+          <p class="muted">Close with a simple review of the session and next practice focus.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap journey-parent">
+    <div>
+      <p class="eyebrow">For parents and guardians</p>
+      <h2>Questions worth asking.</h2>
+      <p class="muted">
+        Before choosing a program, get the information that helps your family feel prepared.
+      </p>
+    </div>
+    <ul class="journey-checklist journey-checklist-large">
+      <li>What is the confirmed schedule and location?</li>
+      <li>Who leads and supervises the session?</li>
+      <li>What should an athlete bring or prepare?</li>
+      <li>How do consent, safety and cancellation work?</li>
+    </ul>
+  </section>
+
+  <section class="band journey-contact" id="contact">
+    <div class="wrap journey-contact-inner">
+      <div>
+        <p class="eyebrow">Contact and locations</p>
+        <h2>Details are pending confirmation.</h2>
+      </div>
+      <p class="muted">
+        No verified contact channel, training address or operating schedule is available in this
+        demonstration. Contact information is not accepted or stored here.
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap journey-next">
+    <p class="eyebrow">Explore a sample path</p>
+    <h2>See what a session could include.</h2>
+    <div class="actions">
+      <a class="button" href="/programs/">Explore programs</a>
+      <a class="button secondary" href="/book/">Preview booking</a>
+    </div>
+  </section>
+</Layout>
