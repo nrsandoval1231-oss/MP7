@@ -4,6 +4,8 @@ import { presentation } from '../lib/presentation';
 
 const { title, description = 'Training website development preview' } = Astro.props;
 const isHome = Astro.url.pathname === '/';
+const currentPath = Astro.url.pathname.replace(/\/$/, '');
+const currentPage = (url: string) => currentPath === url.replace(/\/$/, '') ? 'page' : undefined;
 const nav = [
   { label: 'Home', url: '/' },
   { label: 'Programs', url: '/programs/' },
@@ -66,13 +68,13 @@ const fontVars = [
           <span></span>
         </summary>
         <nav aria-label="Main navigation">
-          {nav.map(({ label, url }) => <a href={url} aria-current={Astro.url.pathname.replace(/\/$/, '') === url.replace(/\/$/, '') ? 'page' : undefined}>{label}</a>)}
-          <a href="/book/">Book</a>
+          {nav.map(({ label, url }) => <a href={url} aria-current={currentPage(url)}>{label}</a>)}
+          <a href="/book/" aria-current={currentPage('/book/')}>Book</a>
         </nav>
       </details>
       <nav class="desktop-nav" aria-label="Main navigation">
-        {nav.map(({ label, url }) => <a href={url} aria-current={Astro.url.pathname.replace(/\/$/, '') === url.replace(/\/$/, '') ? 'page' : undefined}>{label}</a>)}
-        <a class="button desktop-book home-nav-book" href="/book/">Book Training <span aria-hidden="true">→</span></a>
+        {nav.map(({ label, url }) => <a href={url} aria-current={currentPage(url)}>{label}</a>)}
+        <a class="button desktop-book home-nav-book" href="/book/" aria-current={currentPage('/book/')}>Book Training <span aria-hidden="true">→</span></a>
       </nav>
       <a class="button desktop-book mobile-book-action" href="/book/" aria-label="Book a session">
         <span class="desktop-book-label">Book a session</span>

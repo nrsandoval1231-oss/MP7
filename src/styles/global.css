@@ -121,9 +121,7 @@ p {
 }
 .header-descriptor { display:none; }
 .header > .mobile-book-action { display:none; }
-.mobile-nav summary span { background:#F7F7F5; }
-.mobile-nav nav { background:#0B0B0B; color:#F7F7F5; }
-.mobile-nav nav a { color:#F7F7F5; border-color:#383838; }
+.header > .wordmark { margin-right:auto; }
 .header > .button {
   flex-shrink: 0;
   white-space: nowrap;
@@ -164,6 +162,9 @@ p {
 .desktop-nav {
   display: flex;
   gap: clamp(.7rem,1.6vw,1.5rem);
+}
+.desktop-nav .home-nav-book {
+  color: #0B0B0B;
 }
 nav a {
   padding: .45rem 0;
@@ -647,7 +648,7 @@ details:not(.mobile-nav) p {
   .mobile-nav summary span {
     width: 1.3rem;
     height: 1px;
-    background: #111;
+    background: var(--text);
   }
   .mobile-nav nav {
     position: absolute;
@@ -656,14 +657,15 @@ details:not(.mobile-nav) p {
     left: 0;
     right: 0;
     padding: 1rem 1.25rem 1.4rem;
-    background: var(--paper);
-    border-bottom: 1px solid #aaa;
+    background: var(--bg);
+    color: var(--text);
+    border-bottom: 1px solid var(--line);
     display: grid;
     gap: .4rem;
   }
   .mobile-nav nav a {
     padding: .8rem 0;
-    border-bottom: 1px solid #d4d0c8;
+    border-bottom: 1px solid var(--line);
   }
   .desktop-book {
     display: inline-flex;

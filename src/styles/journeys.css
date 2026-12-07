@@ -618,6 +618,11 @@
   color: #C0C3C8;
 }
 
+.journey-form-card .actions,
+.journey-camp-copy .actions {
+  margin-top: 1rem;
+}
+
 @media (max-width: 720px) {
   .journey-hero {
     min-height: 19rem;
@@ -625,7 +630,8 @@
   }
 
   .journey-hero-art::after {
-    background: linear-gradient(0deg, rgba(0, 0, 0, 0.86), rgba(0, 0, 0, 0.08) 76%);
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0.93), rgba(0, 0, 0, 0.14) 90%),
+      linear-gradient(90deg, rgba(0, 0, 0, 0.62), transparent 90%);
   }
 
   .journey-hero h1 {
