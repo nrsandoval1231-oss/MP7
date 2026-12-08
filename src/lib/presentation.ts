@@ -2,7 +2,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const pageNames = ['programs', 'camps', 'book', 'about', 'coaching', 'shop', 'tryouts'] as const;
-const portraitPageNames = ['coaching', 'shop'] as const;
 const contactFields = ['name', 'role', 'phone', 'email', 'locality'] as const;
 
 type Rate = { label: string; amount: string };
@@ -12,7 +11,7 @@ type Content = {
   hero?: { eyebrow?: string; title?: string; line?: string; description?: string; image?: string; alt?: string; position?: string; shield?: string; shieldAlt?: string; stripImages?: string[]; equipmentImages?: string[]; ladderImage?: string; panelTexture?: string; apparelImage?: string; serviceDescriptions?: string[]; serviceImages?: string[] };
   fonts?: { display?: string; body?: string };
   pages?: Partial<Record<(typeof pageNames)[number], string>>;
-  portraitPositions?: Partial<Record<(typeof portraitPageNames)[number], string>>;
+  portraitPositions?: Partial<Record<(typeof pageNames)[number], string>>;
   business?: {
     contact?: Record<(typeof contactFields)[number], string>;
     trainingRates?: { private: Rate[]; team: Rate[] };
@@ -66,11 +65,11 @@ function loadContent(): Content {
   };
   keys(data, ['brand', 'hero', 'fonts', 'pages', 'portraitPositions', 'business'], 'root');
   keys(data.brand, ['name', 'tagline', 'footer', 'faithStatement', 'lockup'], 'brand');
-  const heroLists = { stripImages: 4, equipmentImages: 2, serviceDescriptions: 6, serviceImages: 6 } as const;
+  const heroLists = { stripImages: [4], equipmentImages: [2], serviceDescriptions: [5, 6], serviceImages: [5, 6] } as const;
   keys(data.hero, ['eyebrow', 'title', 'line', 'description', 'image', 'alt', 'position', 'shield', 'shieldAlt', 'ladderImage', 'panelTexture', 'apparelImage', ...Object.keys(heroLists)], 'hero');
   keys(data.fonts, ['display', 'body'], 'fonts');
   keys(data.pages, [...pageNames], 'pages');
-  keys(data.portraitPositions, [...portraitPageNames], 'portraitPositions');
+  keys(data.portraitPositions, [...pageNames], 'portraitPositions');
   if (Object.values(data.portraitPositions ?? {}).some(value => !safePosition(value))) {
     throw new Error('Invalid page portrait position.');
   }
@@ -95,8 +94,8 @@ function loadContent(): Content {
   }
   for (const [key, expected] of Object.entries(heroLists)) {
     const values = data.hero?.[key as keyof typeof heroLists];
-    if (values !== undefined && (!Array.isArray(values) || values.length !== expected || values.some(value => typeof value !== 'string'))) {
-      throw new Error(`hero.${key} must contain ${expected} strings.`);
+    if (values !== undefined && (!Array.isArray(values) || !expected.some(length => length === values.length) || values.some(value => typeof value !== 'string'))) {
+      throw new Error(`hero.${key} must contain ${expected.join(' or ')} strings.`);
     }
   }
   if (data.hero?.position !== undefined && !safePosition(data.hero.position)) throw new Error('Invalid hero position.');

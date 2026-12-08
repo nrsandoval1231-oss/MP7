@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 const routes = [
   ['Home', '/'],
-  ['Programs', '/programs/'],
+  ['Sessions', '/programs/'],
   ['Book', '/book/'],
   ['Camps', '/camps/'],
   ['About', '/about/']

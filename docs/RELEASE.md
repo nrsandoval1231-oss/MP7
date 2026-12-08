@@ -4,10 +4,10 @@
 
 | Area | In the reviewed build | Required for production |
 | --- | --- | --- |
-| Home, Programs and About | Responsive pages, position paths and contact status | Confirm service descriptions, coverage area, facility addresses, staff and public contact details |
+| Home, Sessions and About | Responsive pages, position paths and contact status | Confirm service descriptions, coverage area, facility addresses, staff and public contact details |
 | Book Training | Wide receiver and defensive back selections, sample formats and a local summary. The private build can show supplied training rates | Confirm session eligibility, availability, duration, capacities, rate effective date and billing unit, supervision, and refund or cancellation terms. Qualify an owner-approved scheduler and its confirmation and calendar flows before enabling online booking |
 | Camps | A local preview of position and camp format | Confirm dates, venues, age requirements, staffing, capacity, equipment, pricing and cancellation terms. Qualify automated capacity enforcement, registration and confirmations |
-| Coaching, Shop and Tryouts | Review pages and pending details. The Shop grid shows illustrative categories | Confirm coaching plans and delivery, apparel catalog, stock, prices, sizing, tax, shipping and returns, and tryout dates, locations, age or eligibility rules and evaluation process |
+| Coaching and Shop | Review pages and pending details. The Shop grid shows illustrative categories | Confirm coaching plans and delivery, apparel catalog, stock, prices, sizing, tax, shipping and returns |
 | Contact, payments and consent | The private build can show supplied phone and email links. The forms remain simulations | Confirm the contact destination for publication. Approve privacy, parent consent, waiver, retention and refund policies. Use approved managed providers for personal data, payment and waivers |
 
 The session and camp controls update the page without submitting information. They create no reservations, registrations or payments. The current output is suitable for a protected demonstration build.
@@ -16,7 +16,7 @@ The session and camp controls update the page without submitting information. Th
 
 1. Fetch the merged revision and run the local checks in [README](../README.md) and the completed GitHub-hosted CI for that revision.
 2. Build with Node 22.23.4, the committed lockfile and the approved private presentation overlay described in [ENVIRONMENTS.md](ENVIRONMENTS.md). Run `npm ci`, then `MP7_PRIVATE_CONTENT_DIR=/absolute/path/to/approved-overlay npm run build`. Review and checksum the static output under the overlay's `build/` directory. Keep the input and output in owner-approved private storage.
-3. Use the approved Cloudflare Pages account or an owner-approved replacement. Configure authentication for the preview hostname, the provider-assigned hostname, branch aliases and asset URLs before uploading anything private. Verify anonymous denial and authorized access independently, then test the expected redirects, all eight routes, equipment and lockup assets, mobile navigation, keyboard access and demo controls.
+3. Use the approved Cloudflare Pages account or an owner-approved replacement. Configure authentication for the preview hostname, the provider-assigned hostname, branch aliases and asset URLs before uploading anything private. Verify anonymous denial and authorized access independently, then test the expected redirects, all seven routes, equipment and lockup assets, mobile navigation, keyboard access and demo controls.
 4. Record the source revision, artifact digest, deployment ID, configured domain and authentication checks with the owner. Use a separate production target and confirm who can deploy or roll back.
 
 ## Production launch gates

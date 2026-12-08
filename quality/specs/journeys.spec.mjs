@@ -14,10 +14,10 @@ for (const route of routes) {
     const mobileNavigation = page.locator('details.mobile-nav');
     if (await mobileNavigation.isVisible()) {
       await mobileNavigation.locator('summary').click();
-      await expect(mobileNavigation.getByRole('link', { name: 'Programs', exact: true })).toBeVisible();
+      await expect(mobileNavigation.getByRole('link', { name: 'Sessions', exact: true })).toBeVisible();
     } else {
       await expect(page.getByRole('navigation', { name: 'Main navigation' })).toBeVisible();
-      await expect(page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Programs', exact: true })).toBeVisible();
+      await expect(page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Sessions', exact: true })).toBeVisible();
     }
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex,nofollow');
     expect(await page.locator('html').evaluate(element => element.scrollWidth)).toBeLessThanOrEqual(page.viewportSize().width);
@@ -34,7 +34,7 @@ test('shared navigation reaches all five routes', async ({ page }) => {
     await page.goto('/');
     const mobileNavigation = page.locator('details.mobile-nav');
     if (await mobileNavigation.isVisible()) await mobileNavigation.locator('summary').click();
-    const target = route === '/' ? 'Home' : route.slice(1, -1).replace(/^./, letter => letter.toUpperCase());
+    const target = { '/': 'Home', '/programs/': 'Sessions', '/book/': 'Book', '/camps/': 'Camps', '/about/': 'About' }[route];
     const nav = page.getByRole('navigation', { name: 'Main navigation' });
     await nav.getByRole('link', { name: target }).click();
     await expect(page).toHaveURL(new RegExp(`${route.replaceAll('/', '\\/')}$`));
@@ -139,7 +139,7 @@ test('keyboard can open and enter the mobile navigation', async ({ page }) => {
   await page.keyboard.press('Tab');
   await expect(homeLink).toBeFocused();
   await page.keyboard.press('Tab');
-  await expect(disclosure.getByRole('link', { name: 'Programs', exact: true })).toBeFocused();
+  await expect(disclosure.getByRole('link', { name: 'Sessions', exact: true })).toBeFocused();
 });
 
 test('booking updates follow the reduced-motion preference', async ({ page }) => {
