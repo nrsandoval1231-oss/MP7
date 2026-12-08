@@ -3,6 +3,14 @@ import Layout from '../layouts/Site.astro';
 import JourneyHero from '../components/JourneyHero.astro';
 import { presentation } from '../lib/presentation';
 import '../styles/journeys.css';
+const trainingRates = presentation.business?.trainingRates;
+const hasContact = Boolean(presentation.business?.contact);
+const rateTables = trainingRates
+  ? [
+      { caption: 'Private training', rows: trainingRates.private },
+      { caption: 'Team training', rows: trainingRates.team },
+    ]
+  : [];
 ---
 <Layout
   title="Session preview"
@@ -69,7 +77,24 @@ import '../styles/journeys.css';
         A parent or guardian should review confirmed session details, supervision, location, schedule
         and cancellation terms before any real booking.
       </p>
-      <a href="/about/#contact">See contact status</a>
+      {trainingRates && (
+        <section class="training-rates" id="training-rates" aria-labelledby="training-rates-heading">
+          <h3 id="training-rates-heading">Training rates</h3>
+          <div class="training-rate-tables">
+            {rateTables.map(({ caption, rows }) => (
+              <table class="training-rates-table">
+                <caption>{caption}</caption>
+                <thead><tr><th scope="col">Option</th><th scope="col">Amount</th></tr></thead>
+                <tbody>
+                  {rows.map(row => <tr><th scope="row">{row.label}</th><td>{row.amount}</td></tr>)}
+                </tbody>
+              </table>
+            ))}
+          </div>
+          <p class="rates-confirmation">Confirm session terms and availability with the trainer.</p>
+        </section>
+      )}
+      <a href="/about/#contact">{hasContact ? 'Contact details' : 'See contact status'}</a>
     </aside>
   </section>
 
