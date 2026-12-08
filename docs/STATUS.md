@@ -2,7 +2,7 @@
 
 ## Approved demonstration candidate
 
-The owner approved the visual design, media, assets and brand implementation. The eight routes share the approved design. Coaching, Shop and Tryouts show unconfirmed offerings as pending. Book Training and Camps use local simulations with synthetic choices. Approved artwork and review evidence remain outside Git and public CI.
+The owner approved the visual design, media, assets and brand implementation. The seven current routes share the approved design. Coaching and Shop show unconfirmed offerings as pending. Sessions uses the established `/programs/` route. The homepage uses the restored stadium hero and five service cards. Book Training and Camps use local simulations with synthetic choices. Approved artwork and review evidence remain outside Git and public CI.
 
 The owner approved the updated homepage receiver glove and defensive back cleat artwork after reviewing it in the local build. The two images are stored in the private presentation overlay. The private build also shows the supplied training rates and contact details. The public build uses neutral demo content.
 

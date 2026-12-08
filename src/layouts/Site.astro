@@ -8,11 +8,10 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '');
 const currentPage = (url: string) => currentPath === url.replace(/\/$/, '') ? 'page' : undefined;
 const nav = [
   { label: 'Home', url: '/' },
-  { label: 'Programs', url: '/programs/' },
+  { label: 'Sessions', url: '/programs/' },
   { label: 'Camps', url: '/camps/' },
   { label: 'Coaching', url: '/coaching/' },
   { label: 'Shop', url: '/shop/' },
-  { label: 'Tryouts', url: '/tryouts/' },
   { label: 'About', url: '/about/' },
 ];
 const brand = presentation.brand;
