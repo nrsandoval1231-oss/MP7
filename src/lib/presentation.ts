@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const pageNames = ['programs', 'camps', 'book', 'about', 'coaching', 'shop', 'tryouts'] as const;
+const portraitPageNames = ['coaching', 'shop'] as const;
 const contactFields = ['name', 'role', 'phone', 'email', 'locality'] as const;
 
 type Rate = { label: string; amount: string };
@@ -11,6 +12,7 @@ type Content = {
   hero?: { eyebrow?: string; title?: string; line?: string; description?: string; image?: string; alt?: string; position?: string; shield?: string; shieldAlt?: string; stripImages?: string[]; equipmentImages?: string[]; ladderImage?: string; panelTexture?: string; apparelImage?: string; serviceDescriptions?: string[]; serviceImages?: string[] };
   fonts?: { display?: string; body?: string };
   pages?: Partial<Record<(typeof pageNames)[number], string>>;
+  portraitPositions?: Partial<Record<(typeof portraitPageNames)[number], string>>;
   business?: {
     contact?: Record<(typeof contactFields)[number], string>;
     trainingRates?: { private: Rate[]; team: Rate[] };
@@ -62,12 +64,16 @@ function loadContent(): Content {
   const keys = (value: object | undefined, allowed: string[], label: string) => {
     if (value !== undefined && (!value || typeof value !== 'object' || Array.isArray(value) || Object.keys(value).some(key => !allowed.includes(key)))) throw new Error(`Invalid or unsupported ${label} content.`);
   };
-  keys(data, ['brand', 'hero', 'fonts', 'pages', 'business'], 'root');
+  keys(data, ['brand', 'hero', 'fonts', 'pages', 'portraitPositions', 'business'], 'root');
   keys(data.brand, ['name', 'tagline', 'footer', 'faithStatement', 'lockup'], 'brand');
   const heroLists = { stripImages: 4, equipmentImages: 2, serviceDescriptions: 6, serviceImages: 6 } as const;
   keys(data.hero, ['eyebrow', 'title', 'line', 'description', 'image', 'alt', 'position', 'shield', 'shieldAlt', 'ladderImage', 'panelTexture', 'apparelImage', ...Object.keys(heroLists)], 'hero');
   keys(data.fonts, ['display', 'body'], 'fonts');
   keys(data.pages, [...pageNames], 'pages');
+  keys(data.portraitPositions, [...portraitPageNames], 'portraitPositions');
+  if (Object.values(data.portraitPositions ?? {}).some(value => !safePosition(value))) {
+    throw new Error('Invalid page portrait position.');
+  }
   keys(data.business, ['contact', 'trainingRates'], 'business');
   const contact = data.business?.contact;
   keys(contact, [...contactFields], 'business.contact');
