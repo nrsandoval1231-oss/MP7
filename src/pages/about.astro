@@ -3,6 +3,11 @@ import Layout from '../layouts/Site.astro';
 import JourneyHero from '../components/JourneyHero.astro';
 import { presentation } from '../lib/presentation';
 import '../styles/journeys.css';
+const contact = presentation.business?.contact;
+const phoneDigits = contact?.phone.replace(/\D/g, '');
+const phoneHref = contact && phoneDigits
+  ? `tel:+1${phoneDigits.slice(-10)}`
+  : undefined;
 ---
 <Layout
   title="About"
@@ -59,12 +64,21 @@ import '../styles/journeys.css';
     <div class="wrap journey-contact-inner">
       <div>
         <p class="eyebrow">Contact and locations</p>
-        <h2>Details are pending confirmation.</h2>
+        <h2>{contact ? 'Contact details.' : 'Details are pending confirmation.'}</h2>
       </div>
-      <p class="muted">
-        No verified contact channel, training address or operating schedule is available in this
-        demonstration. Contact information is not accepted or stored here.
-      </p>
+      {contact ? (
+        <address class="business-contact">
+          <p><strong>{contact.name}</strong><span>{contact.role}</span></p>
+          <p>{contact.locality}</p>
+          {phoneHref && <p><a href={phoneHref}>{contact.phone}</a></p>}
+          <p><a href={`mailto:${contact.email}`}>{contact.email}</a></p>
+        </address>
+      ) : (
+        <p class="muted">
+          No verified contact channel, training address or operating schedule is available in this
+          demonstration. Contact information is not accepted or stored here.
+        </p>
+      )}
     </div>
   </section>
 

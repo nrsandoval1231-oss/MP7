@@ -8,6 +8,7 @@ import bookingIcon from '../assets/home-icons/calendar-check.svg?url';
 import cartIcon from '../assets/home-icons/shopping-cart.svg?url';
 import tryoutsIcon from '../assets/home-icons/user-round.svg?url';
 const hero = presentation.hero;
+const business = presentation.business;
 const fallbackTitle = 'Build your game.';
 const title = (hero?.title ?? fallbackTitle).trim().split(/\s+/);
 const titleLines = title.length === 3 ? title : [title.slice(0, 1).join(' '), title.slice(1).join(' ')].filter(Boolean);
@@ -85,9 +86,23 @@ const featureCards = [
   <section class="home-faq" aria-labelledby="faq-title">
     <div class="faq-intro"><p class="eyebrow">Good to know</p><h2 id="faq-title">Parent Questions.</h2></div>
     <div class="question-list">
-      <details><summary>Where are sessions held?</summary><p>Verified training locations will be added before launch.</p></details>
+      <details>
+        <summary>Where are sessions held?</summary>
+        {business?.contact ? (
+          <p>Based in {business.contact.locality}. <a href="/about/#contact">Contact the trainer</a> to confirm your session location.</p>
+        ) : (
+          <p>Verified training locations will be added before launch.</p>
+        )}
+      </details>
       <details><summary>How do I book?</summary><p>The booking page demonstrates the intended flow. No reservations are made.</p></details>
-      <details><summary>What does training cost?</summary><p>Pricing and availability have not been configured.</p></details>
+      <details>
+        <summary>What does training cost?</summary>
+        {business?.trainingRates ? (
+          <p>See the <a href="/book/#training-rates">training rates on Book Training</a>. Confirm session terms and availability with the trainer.</p>
+        ) : (
+          <p>Pricing and availability have not been configured.</p>
+        )}
+      </details>
     </div>
   </section>
 </Layout>

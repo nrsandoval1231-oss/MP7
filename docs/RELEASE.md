@@ -5,10 +5,10 @@
 | Area | In the reviewed build | Required for production |
 | --- | --- | --- |
 | Home, Programs and About | Responsive pages, position paths and contact status | Confirm service descriptions, coverage area, facility addresses, staff and public contact details |
-| Book Training | Wide receiver and defensive back selections, sample formats and a local summary | Confirm session eligibility, availability, duration, capacities, prices, supervision, and refund or cancellation terms. Qualify an owner-approved scheduler and its confirmation and calendar flows |
+| Book Training | Wide receiver and defensive back selections, sample formats and a local summary. The private build can show supplied training rates | Confirm session eligibility, availability, duration, capacities, rate effective date and billing unit, supervision, and refund or cancellation terms. Qualify an owner-approved scheduler and its confirmation and calendar flows before enabling online booking |
 | Camps | A local preview of position and camp format | Confirm dates, venues, age requirements, staffing, capacity, equipment, pricing and cancellation terms. Qualify automated capacity enforcement, registration and confirmations |
 | Coaching, Shop and Tryouts | Review pages and pending details. The Shop grid shows illustrative categories | Confirm coaching plans and delivery, apparel catalog, stock, prices, sizing, tax, shipping and returns, and tryout dates, locations, age or eligibility rules and evaluation process |
-| Contact, payments and consent | Contact status and demo notices | Confirm the owner-controlled contact destination. Approve privacy, parent consent, waiver, retention and refund policies. Use approved managed providers for personal data, payment and waivers |
+| Contact, payments and consent | The private build can show supplied phone and email links. The forms remain simulations | Confirm the contact destination for publication. Approve privacy, parent consent, waiver, retention and refund policies. Use approved managed providers for personal data, payment and waivers |
 
 The session and camp controls update the page without submitting information. They create no reservations, registrations or payments. The current output is suitable for a protected demonstration build.
 

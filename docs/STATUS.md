@@ -4,9 +4,13 @@
 
 The owner approved the visual design, media, assets and brand implementation. The eight routes share the approved design. Coaching, Shop and Tryouts show unconfirmed offerings as pending. Book Training and Camps use local simulations with synthetic choices. Approved artwork and review evidence remain outside Git and public CI.
 
+The owner approved the updated homepage receiver glove and defensive back cleat artwork after reviewing it in the local build. The two images are stored in the private presentation overlay. The private build also shows the supplied training rates and contact details. The public build uses neutral demo content.
+
 ## Final QA
 
 Production launch requirements are tracked in [RELEASE.md](RELEASE.md). The QA baseline was `82672115e0c668373491f63375180e2210673c16`. Release preparation changed documentation only.
+
+The private review build at `5e9abf230db1a269e9681c438827f00224fd5829` showed the supplied rates and contact details. The final artwork was checked at 320, 375, 960 and 1440 pixels. Both assets loaded from the Windows launcher's embedded package when tested with PowerShell.
 
 - The pinned Chromium suite passed 95 checks on the private preview. A separate 320px run passed 36 repeated receiver and defensive-back booking and camp checks.
 - All eight routes loaded at 320, 375, 851, 960 and 1440px. Automated accessibility scans at 375 and 1440px passed on all routes. The browser suite also verified keyboard navigation, focus, reduced motion and the absence of storage or network side effects from the demo actions.

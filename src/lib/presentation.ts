@@ -2,12 +2,19 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const pageNames = ['programs', 'camps', 'book', 'about', 'coaching', 'shop', 'tryouts'] as const;
+const contactFields = ['name', 'role', 'phone', 'email', 'locality'] as const;
+
+type Rate = { label: string; amount: string };
 
 type Content = {
   brand?: { name?: string; tagline?: string; footer?: string; faithStatement?: string; lockup?: string };
   hero?: { eyebrow?: string; title?: string; line?: string; description?: string; image?: string; alt?: string; position?: string; shield?: string; shieldAlt?: string; stripImages?: string[]; equipmentImages?: string[]; ladderImage?: string; panelTexture?: string; apparelImage?: string; serviceDescriptions?: string[] };
   fonts?: { display?: string; body?: string };
   pages?: Partial<Record<(typeof pageNames)[number], string>>;
+  business?: {
+    contact?: Record<(typeof contactFields)[number], string>;
+    trainingRates?: { private: Rate[]; team: Rate[] };
+  };
 };
 
 const blank: Content = {};
@@ -21,6 +28,17 @@ function allowedAsset(value: unknown): value is string {
 
 function safePosition(value: unknown): value is string {
   return typeof value === 'string' && /^(?:center|top|bottom|left|right|\d{1,3}%)(?:\s+(?:center|top|bottom|left|right|\d{1,3}%))?$/.test(value);
+}
+
+function nonemptyString(value: unknown): value is string {
+  return typeof value === 'string' && value.trim().length > 0;
+}
+
+function validRates(value: unknown): value is Rate[] {
+  return Array.isArray(value) && value.length > 0 && value.every(row =>
+    row && typeof row === 'object' && !Array.isArray(row)
+    && Object.keys(row).length === 2 && nonemptyString(row.label) && nonemptyString(row.amount)
+  );
 }
 
 function loadContent(): Content {
@@ -44,12 +62,25 @@ function loadContent(): Content {
   const keys = (value: object | undefined, allowed: string[], label: string) => {
     if (value !== undefined && (!value || typeof value !== 'object' || Array.isArray(value) || Object.keys(value).some(key => !allowed.includes(key)))) throw new Error(`Invalid or unsupported ${label} content.`);
   };
-  keys(data, ['brand', 'hero', 'fonts', 'pages'], 'root');
+  keys(data, ['brand', 'hero', 'fonts', 'pages', 'business'], 'root');
   keys(data.brand, ['name', 'tagline', 'footer', 'faithStatement', 'lockup'], 'brand');
   const heroLists = { stripImages: 4, equipmentImages: 2, serviceDescriptions: 6 } as const;
   keys(data.hero, ['eyebrow', 'title', 'line', 'description', 'image', 'alt', 'position', 'shield', 'shieldAlt', 'ladderImage', 'panelTexture', 'apparelImage', ...Object.keys(heroLists)], 'hero');
   keys(data.fonts, ['display', 'body'], 'fonts');
   keys(data.pages, [...pageNames], 'pages');
+  keys(data.business, ['contact', 'trainingRates'], 'business');
+  const contact = data.business?.contact;
+  keys(contact, [...contactFields], 'business.contact');
+  if (contact && (
+    !contactFields.every(field => nonemptyString(contact[field]))
+    || !/^[A-Za-z0-9._+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+$/.test(contact.email)
+    || !/^(?:\+1[ .-]?)?\(?\d{3}\)?[ .-]?\d{3}[ .-]?\d{4}$/.test(contact.phone)
+  )) throw new Error('Private business contact requires a name, role, locality, email and US phone number.');
+  const trainingRates = data.business?.trainingRates;
+  keys(trainingRates, ['private', 'team'], 'business.trainingRates');
+  if (trainingRates && (!validRates(trainingRates.private) || !validRates(trainingRates.team))) {
+    throw new Error('Private business training rates require private and team lists with labels and amounts.');
+  }
   for (const group of [data.brand, data.hero, data.fonts]) {
     if (group && Object.entries(group).some(([key, value]) => {
       const stringList = group === data.hero && Object.hasOwn(heroLists, key);
