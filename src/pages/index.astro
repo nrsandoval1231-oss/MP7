@@ -38,13 +38,14 @@ const featureCards = [
     </div>
   </section>
 
-  <nav class="home-strip home-services" aria-label="Explore MP7">
+  <nav class="home-strip home-services" id="explore-mp7" aria-label="Explore MP7">
     {featureCards.map((card, index) => {
       const Card = card.href ? 'a' : 'div';
       const copy = hero?.serviceDescriptions?.[index] ?? card.copy;
+      const image = hero?.serviceImages?.[index] ?? card.image;
       return (
         <Card class="service-card" href={card.href} id={card.href ? undefined : card.name.toLowerCase()}>
-          {card.image && <img class="service-art" src={card.image} alt="" loading="lazy" />}
+          {image && <img class:list={['service-art', { 'service-art-custom': image !== card.image }]} src={image} alt="" loading="lazy" />}
           <span class="service-icon" aria-hidden="true"><img src={card.icon} alt="" /></span>
           <strong>{card.name}</strong>
           {copy && <p>{copy}</p>}

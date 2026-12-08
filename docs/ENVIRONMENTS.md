@@ -14,9 +14,10 @@ The default source and build use neutral demonstration content. An approved loca
 The supported JSON objects are:
 
 - `brand` with optional `name`, `tagline`, `footer`, `faithStatement` and `lockup`.
-- `hero` with required `title`, `image` and `alt` for private builds. Optional keys are `eyebrow`, `line`, `description`, `position`, `shield`, `shieldAlt`, `stripImages`, `equipmentImages`, `ladderImage`, `panelTexture`, `apparelImage` and `serviceDescriptions`. The two equipment images are WR then DB. The six service descriptions follow the homepage card order. The legacy strip image list accepts four entries.
+- `hero` with required `title`, `image` and `alt` for private builds. Optional keys are `eyebrow`, `line`, `description`, `position`, `shield`, `shieldAlt`, `stripImages`, `equipmentImages`, `ladderImage`, `panelTexture`, `apparelImage` and `serviceDescriptions` and `serviceImages`. The two equipment images are WR then DB. The six service descriptions and images follow the homepage card order: Programs, Camps, Coaching, Book Training, Shop and Tryouts. Omit equipment images for the approved photo-free position cards. The legacy strip image list accepts four entries.
 - `fonts` with optional `display` and `body`. Supply licensed files and retain their notices in private storage.
 - `pages` with optional images for `programs`, `camps`, `book`, `about`, `coaching`, `shop` and `tryouts`.
+- `portraitPositions` optionally enables portrait framing on Coaching or Shop using a CSS object position.
 - `business` with optional `contact` and `trainingRates`. Contact accepts `name`, `role`, `phone`, `email` and `locality`. Training rates contain a `private` list and a `team` list of `label` and `amount` pairs. Include the billing wording supplied with each amount. The optional business information renders in private reviews; public CI continues to build with placeholders.
 
 Asset fields use local `/filename` paths under `assets/`. Keep the overlay, private output and review evidence outside public source and public CI.
