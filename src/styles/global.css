@@ -909,3 +909,36 @@ details:not(.mobile-nav) p {
   margin-top: 0;
   margin-bottom: .6rem;
 }
+
+.position-card:not(:has(> img)) {
+  min-height: 10.5rem;
+  background: linear-gradient(135deg, #181612, #111 60%);
+  border-inline-start: 2px solid var(--accent);
+}
+.position-card:not(:has(> img)) .position-copy {
+  width: 100%;
+  margin: 0;
+  padding: 1.35rem clamp(1rem, 2vw, 1.7rem);
+}
+.position-card:not(:has(> img)) .position-copy h3 {
+  max-width: none;
+  font-size: clamp(1.75rem, 3vw, 2.55rem);
+  line-height: 1;
+}
+.position-card:not(:has(> img)) .position-copy > p:not(.eyebrow) {
+  font-size: .82rem;
+  margin-bottom: .55rem;
+}
+.position-card:not(:has(> img)) .position-copy .text-link {
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  font-size: .72rem;
+}
+.position-card:not(:has(> img)) .text-link span { color: var(--accent); }
+
+.service-art-custom {
+  object-position: center;
+  filter: brightness(.82) saturate(.82);
+}

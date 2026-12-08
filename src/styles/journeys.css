@@ -743,3 +743,14 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+.journey-hero-art img:is([src="/coach-swaggy.webp"], [src="/mp7-hoodie-detail.webp"]) {
+  width: 58%;
+  margin-inline-start: auto;
+  mask-image: linear-gradient(90deg, transparent, #000 24%);
+}
+.journey-hero-art img[src="/coach-swaggy.webp"] { object-position: center 32% !important; }
+.journey-hero-art img[src="/mp7-hoodie-detail.webp"] { object-position: center 29% !important; }
+@media (max-width: 720px) {
+  .journey-hero-art img:is([src="/coach-swaggy.webp"], [src="/mp7-hoodie-detail.webp"]) { width: 82%; }
+}
