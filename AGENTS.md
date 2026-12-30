@@ -1,5 +1,7 @@
 # MP7 — Agent directives
 
+When stuck, uncertain, or recovering from context loss, reread the canonical PRD (or the governing mission or specification if no PRD exists), confirm the intended outcome and acceptance criteria, then continue within the approved scope.
+
 ## Mission
 Build a premium, mobile-first athletic training website that earns trust and converts visitors into customers. Creative fidelity, usability and commercial outcomes are first-class acceptance criteria; passing tests alone is not completion. The owner retains final creative, commercial and release authority. GitHub is canonical for public-safe source.
 
